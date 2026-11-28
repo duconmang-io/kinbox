@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách quyền riêng tư · Kín Inbox</title>
+<meta name="description" content="Kín Inbox lưu gì, máy chủ thấy gì, ứng dụng xin quyền gì và cách xóa dữ liệu.">
+<meta name="theme-color" content="#1B1A17">
+<link rel="icon" href="/assets/kin.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/kin-180.png">
+<link rel="canonical" href="https://kinbox.duconmang.io.vn/vi/privacy/">
+<link rel="alternate" hreflang="en" href="https://kinbox.duconmang.io.vn/privacy/">
+<link rel="alternate" hreflang="vi" href="https://kinbox.duconmang.io.vn/vi/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://kinbox.duconmang.io.vn/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kín Inbox · Quyền riêng tư">
+<meta property="og:description" content="Kín Inbox lưu gì, máy chủ thấy gì, ứng dụng xin quyền gì và cách xóa dữ liệu.">
+<meta property="og:url" content="https://kinbox.duconmang.io.vn/vi/privacy/">
+<meta property="og:image" content="https://kinbox.duconmang.io.vn/assets/og.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--ink:#1B1A17;--ink2:#4B473F;--muted:#635E54;--paper:#F3EFE6;--rule:#CFC6B4;--seal:#A3341F;--sealD:#82291A;--sealT:#F3DFD6;--blue:#234A73}
+body{margin:0;background:var(--paper)}
+*{box-sizing:border-box}
+a{color:var(--ink)}a:hover{color:var(--seal)}
+a:focus-visible,button:focus-visible{outline:3px solid #3157E8;outline-offset:3px}
+img{max-width:100%}
+.d{font-family:'Bricolage Grotesque',sans-serif;font-variation-settings:'wdth' 82}
+.m{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.solid{background:var(--ink);color:#fff}.btn.solid:hover{background:#34322D;color:#fff}
+.btn.seal{background:var(--seal);color:#fff}.btn.seal:hover{background:var(--sealD);color:#fff}
+.btn.line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.sm{min-height:46px;padding:0 20px;border-radius:10px;font-size:15px}
+.home-bar{background:var(--ink);color:#ECE6D8;font-size:14px}
+.home-bar a{color:#fff;text-decoration:none;font-weight:600}.home-bar a:hover{color:#F2B4A3}
+.sig{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background-image:linear-gradient(rgba(27,26,23,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(27,26,23,.055) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
+.sg{position:absolute;opacity:.8;display:none}
+@media (max-width:640px){.navlinks{display:none !important}nav.wrap{justify-content:space-between}}
+@media (prefers-reduced-motion:no-preference){
+.sg{display:block;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes sr{from{left:-80px}to{left:calc(100vw + 20px)}}
+@keyframes sl{from{left:calc(100vw + 20px)}to{left:-80px}}
+@keyframes sd{from{top:-80px}to{top:calc(100vh + 20px)}}
+@keyframes p1{0%{left:-20px;top:280px}45%{left:520px;top:280px}100%{left:520px;top:calc(100vh + 20px)}}
+@keyframes p2{0%{left:calc(100vw + 20px);top:640px}40%{left:880px;top:640px}100%{left:880px;top:-20px}}
+.sr{animation-name:sr}.sl{animation-name:sl}.sd{animation-name:sd}.p1{animation-name:p1}.p2{animation-name:p2}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.led{animation:blink 1.6s ease-in-out infinite}
+@supports (animation-timeline:view()){
+@keyframes up{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+main{max-width:820px;margin:0 auto;padding:56px 24px 80px}
+h1{margin:0;font-size:clamp(38px,5.4vw,60px);line-height:1.02;font-weight:770;letter-spacing:-.03em}
+h2{margin:56px 0 0;font-size:30px;line-height:1.1;font-weight:740;letter-spacing:-.02em;padding-top:28px;border-top:1px solid var(--rule)}
+h3{margin:28px 0 4px;font-size:19px}
+p,li{color:var(--ink2)}p{margin:12px 0 0}
+ul{margin:12px 0 0;padding-left:22px}li{margin:6px 0}
+.upd{margin-top:14px;font-size:14px;color:var(--muted)}
+.lead{font-size:19px;line-height:1.6;color:var(--ink2);margin-top:22px}
+.toc{margin-top:32px;padding:20px 24px;background:#fff;border:1px solid var(--rule);border-radius:14px}
+.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:32px}
+@media (max-width:640px){.toc ol{columns:1}}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;color:var(--ink);background:#ECE6D8}
+td{color:var(--ink2)}
+.box{margin-top:20px;padding:18px 22px;border:1.5px dashed var(--muted);border-radius:12px;color:var(--ink2)}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
+</head>
+<body>
+<div style="font-family: 'Be Vietnam Pro', sans-serif; color: #1B1A17; position: relative; isolation: isolate; font-size: 17px; line-height: 1.65">
+<div class="home-bar">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 40px">
+<a href="https://duconmang.io.vn/">← Về trang chủ duconmang.io.vn</a>
+<span style="display: flex; gap: 16px; align-items: center"><span style="color: #ADA696">Một sản phẩm của duconmang</span><a href="/privacy/" hreflang="en" lang="en">English</a></span>
+</div>
+</div>
+<header style="border-bottom: 1px solid #CFC6B4">
+<nav aria-label="Chính" class="wrap" style="padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/vi/" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Về trang Kín Inbox"><img src="/assets/kin.svg" alt="" style="width: 36px; height: 36px; border-radius: 9px"><img src="/assets/lockup-paper.svg" alt="Kín Inbox" style="height: 32px; width: auto"></a>
+<a href="/vi/" class="btn line sm">← Trang Kín Inbox</a>
+</nav>
+</header>
+<main>
+<p class="m" style="margin: 0 0 14px; font-size: 13px; color: #A3341F">Quyền riêng tư</p>
+<h1 class="d">Chính sách quyền riêng tư</h1>
+<p class="upd">Cập nhật 29/11/2026 · áp dụng cho Kín Inbox 0.5.1 trên Android và iOS</p>
+<p class="lead">Kín Inbox được làm để chúng tôi biết về bạn càng ít càng tốt. Trang này nói rõ cái gì nằm trên máy bạn, cái gì đi qua máy chủ, ai thấy được gì, và cách xóa tất cả.</p>
+<nav class="toc" aria-label="Mục lục"><b>Mục lục</b><ol><li><a href="#tom-tat">Tóm tắt</a></li><li><a href="#tren-may">Dữ liệu nằm trên máy bạn</a></li><li><a href="#may-chu">Dữ liệu đi qua máy chủ</a></li><li><a href="#thong-bao">Thông báo đẩy</a></li><li><a href="#quyen">Quyền ứng dụng xin</a></li><li><a href="#khong-lam">Những việc chúng tôi không làm</a></li><li><a href="#xoa">Xóa dữ liệu</a></li><li><a href="#bao-mat">Bảo mật và giới hạn</a></li><li><a href="#trang-web">Trang web này</a></li><li><a href="#tre-em">Trẻ em</a></li><li><a href="#thay-doi">Thay đổi và liên hệ</a></li></ol></nav>
+
+<h2 class="d" id="tom-tat">1. Tóm tắt</h2>
+<ul>
+<li>Không cần số điện thoại, e-mail hay tài khoản. Danh tính là một cặp khóa sinh ngay trên máy.</li>
+<li>Tin nhắn mã hóa đầu-cuối giữa hai máy. Relay và mailbox chỉ chuyển và giữ dữ liệu đã niêm phong, không có khóa để đọc.</li>
+<li>Ứng dụng không có quảng cáo, không có công cụ phân tích hay báo lỗi tự động, không đọc danh bạ của máy.</li>
+<li>Chúng tôi không bán, cho thuê hay chia sẻ dữ liệu của bạn với ai để quảng cáo.</li>
+</ul>
+
+<h2 class="d" id="tren-may">2. Dữ liệu nằm trên máy bạn</h2>
+<p>Những thứ sau chỉ nằm trong bộ nhớ riêng của ứng dụng trên máy bạn. Chúng tôi không có bản sao.</p>
+<table><thead><tr><th>Dữ liệu</th><th>Cách bảo vệ</th></tr></thead><tbody>
+<tr><td>Khóa danh tính (Ed25519)</td><td>Sinh trên máy, không bao giờ rời máy.</td></tr>
+<tr><td>Tên hiển thị của bạn và danh sách bạn bè (tên, khóa công khai, trạng thái xác minh)</td><td>Lưu trong bộ nhớ riêng của app.</td></tr>
+<tr><td>Lịch sử tin nhắn</td><td>Mã hóa AES-GCM bằng khóa giữ trong Android Keystore hoặc iOS Keychain.</td></tr>
+<tr><td>Mã PIN</td><td>Chỉ lưu giá trị băm PBKDF2-SHA256 có muối ngẫu nhiên, không lưu PIN gốc.</td></tr>
+<tr><td>Cài đặt (ngôn ngữ, giao diện, tự khóa, relay)</td><td>Lưu trên máy.</td></tr>
+</tbody></table>
+
+<h2 class="d" id="may-chu">3. Dữ liệu đi qua máy chủ</h2>
+<p>Kín Inbox dùng hai dịch vụ do tác giả tự vận hành tại <code>relay.duconmang.io.vn</code>:</p>
+<h3>Relay</h3>
+<p>Khi hai máy không nối thẳng được với nhau, relay chuyển tiếp các gói QUIC/TLS 1.3 đã mã hóa. Relay thấy địa chỉ IP, khóa công khai của thiết bị, thời điểm và dung lượng kết nối; relay không thấy nội dung, tên hay danh bạ. Relay không lưu các gói đã chuyển.</p>
+<h3>Mailbox</h3>
+<p>Khi máy người nhận đang tắt app, tin được niêm phong trên máy gửi (XChaCha20, xác thực bằng BLAKE3) rồi gửi lên mailbox. Mailbox lưu:</p>
+<ul>
+<li>Blob đã niêm phong, đặt dưới một <b>mã hộp thư</b> trông như 32 byte ngẫu nhiên; chỉ hai người trong cặp bạn tính ra được mã này. Mailbox không biết ai gửi cho ai.</li>
+<li>Blob bị xóa ngay khi máy nhận lấy về và xác nhận, hoặc tự xóa sau <b>14 ngày</b> nếu không ai lấy.</li>
+<li>Nếu bạn bật thông báo: <b>mã thông báo đẩy</b> của máy (FCM token) cùng các mã hộp thư cần báo cho máy đó. Hộp thư của người đã gỡ bạn được bỏ khỏi đăng ký ở lần đăng ký kế tiếp; cả đăng ký bị xóa khi Google báo mã đã hết hiệu lực (ví dụ sau khi gỡ app hoặc xóa dữ liệu).</li>
+</ul>
+<h3>Nhật ký vận hành</h3>
+<p>Nhật ký hệ thống của máy chủ có thể ghi địa chỉ IP và thời điểm kết nối để vận hành, chống lạm dụng và gỡ lỗi. Nhật ký không chứa nội dung tin, chỉ người vận hành xem được và không được chia sẻ cho bên nào.</p>
+<div class="box">Bản thử nội bộ dùng một mã truy cập chung cho relay và mailbox để chặn người ngoài. Mã này không gắn với bạn và không dùng để nhận diện ai.</div>
+
+<h2 class="d" id="thong-bao">4. Thông báo đẩy</h2>
+<p>Để báo “Bạn có thư mới” khi app đang tắt, mailbox gửi yêu cầu qua <b>Firebase Cloud Messaging</b> (Google). Trên iPhone, Firebase chuyển tiếp qua <b>Apple Push Notification service</b>.</p>
+<ul>
+<li>Nội dung thông báo luôn là câu chung “Kín Inbox · Bạn có thư mới”, không có tên người gửi hay nội dung tin.</li>
+<li>Google và Apple biết rằng một thông báo đã được gửi tới máy của bạn vào một thời điểm, theo chính sách riêng tư của họ: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</li>
+<li>Thông báo là tùy chọn. Từ chối hoặc tắt trong Cài đặt của máy thì tin vẫn tới khi bạn mở app.</li>
+</ul>
+
+<h2 class="d" id="quyen">5. Quyền ứng dụng xin</h2>
+<table><thead><tr><th>Quyền</th><th>Dùng để</th></tr></thead><tbody>
+<tr><td>Camera</td><td>Chỉ để quét mã QR kết bạn. Hình ảnh được xử lý ngay trên máy, không lưu và không gửi đi.</td></tr>
+<tr><td>Thông báo</td><td>Hiện “Bạn có thư mới” khi app đang tắt.</td></tr>
+<tr><td>Sinh trắc học (vân tay, Face ID, Touch ID)</td><td>Mở khóa app. Việc nhận diện do hệ điều hành làm; app chỉ nhận kết quả đúng / sai, không bao giờ thấy dữ liệu sinh trắc.</td></tr>
+<tr><td>Internet</td><td>Gửi và nhận tin, kết nối relay và mailbox.</td></tr>
+</tbody></table>
+<p>Kín Inbox không xin quyền danh bạ, vị trí, micro, ảnh hay bộ nhớ.</p>
+
+<h2 class="d" id="khong-lam">6. Những việc chúng tôi không làm</h2>
+<ul>
+<li>Không quảng cáo và không có SDK quảng cáo.</li>
+<li>Không công cụ phân tích, không đo hành vi, không báo lỗi tự động trong app.</li>
+<li>Không đồng bộ danh bạ, không tìm bạn theo số điện thoại hay e-mail.</li>
+<li>Không sao lưu tin nhắn lên máy chủ hay đám mây.</li>
+<li>Font chữ nhúng sẵn trong app; app không tải tài nguyên từ bên thứ ba khi chạy.</li>
+</ul>
+
+<h2 class="d" id="xoa">7. Xóa dữ liệu</h2>
+<ul>
+<li><b>Xóa một cuộc trò chuyện:</b> Hồ sơ người bạn → Xóa lịch sử trò chuyện.</li>
+<li><b>Gỡ bạn:</b> Hồ sơ người bạn → Gỡ bạn. Hai máy không nhắn cho nhau được nữa và hộp thư đó không còn được báo thông báo.</li>
+<li><b>Xóa sạch:</b> Cài đặt → Vùng nguy hiểm → Xóa toàn bộ dữ liệu. Khóa danh tính, bạn bè, lịch sử và cài đặt bị xóa khỏi máy; không khôi phục được.</li>
+<li>Gỡ cài đặt app cũng xóa toàn bộ dữ liệu trên máy. Blob còn trên mailbox tự hết hạn sau 14 ngày.</li>
+<li>Muốn xóa ngay đăng ký thông báo hoặc hỏi về dữ liệu của mình, e-mail <a href="mailto:duconmang43@gmail.com">duconmang43@gmail.com</a>.</li>
+</ul>
+
+<h2 class="d" id="bao-mat">8. Bảo mật và giới hạn</h2>
+<ul>
+<li>Kết nối giữa hai máy dùng QUIC/TLS 1.3, xác thực bằng khóa của từng thiết bị; relay chỉ thấy gói đã mã hóa.</li>
+<li>Kết bạn qua link gửi từ xa chỉ an toàn bằng kênh bạn gửi link. Hãy so <b>mã an toàn</b> để chắc không ai chen vào giữa.</li>
+<li>Đây là bản thử nội bộ: tin chờ trên mailbox chưa có forward secrecy, mỗi danh tính dùng trên một máy, và mã nguồn chưa được kiểm toán độc lập.</li>
+<li>Trên iOS không chặn được chụp màn hình; app che nội dung khi bạn chuyển app. Trên Android app chặn chụp và quay màn hình khi bật tùy chọn này.</li>
+</ul>
+<p>Phát hiện lỗ hổng? Vui lòng báo riêng qua <a href="mailto:duconmang43@gmail.com?subject=Kin%20Inbox%20security">duconmang43@gmail.com</a> trước khi công bố.</p>
+
+<h2 class="d" id="trang-web">9. Trang web này</h2>
+<p>Trang kinbox.duconmang.io.vn là trang tĩnh trên GitHub Pages. GitHub có thể ghi địa chỉ IP của người truy cập theo <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách của GitHub</a>.</p>
+<ul>
+<li>Font chữ được phục vụ từ chính trang này, không tải từ Google Fonts.</li>
+<li>Bộ đếm lượt xem dùng chung của duconmang.io.vn chỉ cộng 1 vào số đếm theo ngày cho mỗi lượt xem trang và bấm tải. Không cookie, không gửi định danh nào, tôn trọng Do Not Track. Số đếm lưu trên Google Firestore, nên Google thấy địa chỉ IP của yêu cầu đó.</li>
+<li>Nút Ủng hộ chỉ tải ảnh mã QR từ duconmang.io.vn khi bạn mở nó.</li>
+</ul>
+
+<h2 class="d" id="tre-em">10. Trẻ em</h2>
+<p>Kín Inbox không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
+
+<h2 class="d" id="thay-doi">11. Thay đổi và liên hệ</h2>
+<p>Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo; thay đổi lớn sẽ được ghi trong mục Có gì mới của ứng dụng.</p>
+<p>Đơn vị phụ trách: duconmang (cá nhân phát triển), Việt Nam. E-mail: <a href="mailto:duconmang43@gmail.com">duconmang43@gmail.com</a></p>
+</main>
+<footer style="border-top: 1px solid #CFC6B4">
+<div class="wrap" style="padding-top: 28px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #635E54">
+<p style="margin: 0">© 2026 Kín Inbox · <a href="https://duconmang.io.vn/" style="color: #635E54">duconmang.io.vn</a></p>
+<p style="margin: 0"><a href="/vi/privacy/" style="color: #635E54">Quyền riêng tư</a> · <a href="/vi/#bao-mat" style="color: #635E54">Bảo mật</a> · <span class="m" style="font-size: 12px">kín <span style="color: #A3341F">in</span> the box.</span></p>
+</div>
+</footer>
+</div>
+<script src="/assets/stats.js" data-site="kinbox" defer></script>
+<script src="/assets/donate.js" data-qr-base="https://duconmang.io.vn/qr/" defer></script>
+</body>
+</html>

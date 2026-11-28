@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kinbox.duconmang.io.vn/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kinbox.duconmang.io.vn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://kinbox.duconmang.io.vn/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kinbox.duconmang.io.vn/"/>
+  </url>
+  <url>
+    <loc>https://kinbox.duconmang.io.vn/vi/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kinbox.duconmang.io.vn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://kinbox.duconmang.io.vn/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kinbox.duconmang.io.vn/"/>
+  </url>
+  <url>
+    <loc>https://kinbox.duconmang.io.vn/privacy/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kinbox.duconmang.io.vn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://kinbox.duconmang.io.vn/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kinbox.duconmang.io.vn/privacy/"/>
+  </url>
+  <url>
+    <loc>https://kinbox.duconmang.io.vn/vi/privacy/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kinbox.duconmang.io.vn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://kinbox.duconmang.io.vn/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kinbox.duconmang.io.vn/privacy/"/>
+  </url>
+</urlset>

@@ -1,0 +1,6 @@
+node_modules
+src/og.png
+.DS_Store
+*.log
+AGENTS.md
+CLAUDE.md

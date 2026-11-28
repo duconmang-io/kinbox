@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kín Inbox: nhắn tin mã hóa đầu-cuối, từ máy tới máy</title>
+<meta name="description" content="Kín Inbox: ứng dụng nhắn tin mã hóa đầu-cuối cho Android và iPhone. Không số điện thoại, không tài khoản, kết bạn bằng QR. Máy chủ không đọc được tin.">
+<meta name="theme-color" content="#1B1A17">
+<link rel="icon" href="/assets/kin.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/kin-180.png">
+<link rel="canonical" href="https://kinbox.duconmang.io.vn/vi/">
+<link rel="alternate" hreflang="en" href="https://kinbox.duconmang.io.vn/">
+<link rel="alternate" hreflang="vi" href="https://kinbox.duconmang.io.vn/vi/">
+<link rel="alternate" hreflang="x-default" href="https://kinbox.duconmang.io.vn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kín Inbox">
+<meta property="og:description" content="Kín Inbox: ứng dụng nhắn tin mã hóa đầu-cuối cho Android và iPhone. Không số điện thoại, không tài khoản, kết bạn bằng QR. Máy chủ không đọc được tin.">
+<meta property="og:url" content="https://kinbox.duconmang.io.vn/vi/">
+<meta property="og:image" content="https://kinbox.duconmang.io.vn/assets/og.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--ink:#1B1A17;--ink2:#4B473F;--muted:#635E54;--paper:#F3EFE6;--rule:#CFC6B4;--seal:#A3341F;--sealD:#82291A;--sealT:#F3DFD6;--blue:#234A73}
+body{margin:0;background:var(--paper)}
+*{box-sizing:border-box}
+a{color:var(--ink)}a:hover{color:var(--seal)}
+a:focus-visible,button:focus-visible{outline:3px solid #3157E8;outline-offset:3px}
+img{max-width:100%}
+.d{font-family:'Bricolage Grotesque',sans-serif;font-variation-settings:'wdth' 82}
+.m{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.solid{background:var(--ink);color:#fff}.btn.solid:hover{background:#34322D;color:#fff}
+.btn.seal{background:var(--seal);color:#fff}.btn.seal:hover{background:var(--sealD);color:#fff}
+.btn.line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.sm{min-height:46px;padding:0 20px;border-radius:10px;font-size:15px}
+.home-bar{background:var(--ink);color:#ECE6D8;font-size:14px}
+.home-bar a{color:#fff;text-decoration:none;font-weight:600}.home-bar a:hover{color:#F2B4A3}
+.sig{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background-image:linear-gradient(rgba(27,26,23,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(27,26,23,.055) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
+.sg{position:absolute;opacity:.8;display:none}
+@media (max-width:640px){.navlinks{display:none !important}nav.wrap{justify-content:space-between}}
+@media (prefers-reduced-motion:no-preference){
+.sg{display:block;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes sr{from{left:-80px}to{left:calc(100vw + 20px)}}
+@keyframes sl{from{left:calc(100vw + 20px)}to{left:-80px}}
+@keyframes sd{from{top:-80px}to{top:calc(100vh + 20px)}}
+@keyframes p1{0%{left:-20px;top:280px}45%{left:520px;top:280px}100%{left:520px;top:calc(100vh + 20px)}}
+@keyframes p2{0%{left:calc(100vw + 20px);top:640px}40%{left:880px;top:640px}100%{left:880px;top:-20px}}
+.sr{animation-name:sr}.sl{animation-name:sl}.sd{animation-name:sd}.p1{animation-name:p1}.p2{animation-name:p2}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.led{animation:blink 1.6s ease-in-out infinite}
+@supports (animation-timeline:view()){
+@keyframes up{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+.sheet{position:relative;clip-path:polygon(0 0,calc(100% - var(--f,44px)) 0,100% var(--f,44px),100% 100%,0 100%)}
+.fold{position:absolute;top:0;right:0;width:var(--f,44px);height:var(--f,44px);clip-path:polygon(0 0,0 100%,100% 100%);border-bottom-left-radius:10px}
+.card{background:#fff;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px -44px rgba(27,26,23,.5)}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.grid6>*{grid-column:span 6 !important}}
+@media (min-width:901px) and (max-width:1100px){.grid6>*{grid-column:span 3 !important}}
+.tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.tag.k{background:#ECE6D8;color:var(--ink2)}.tag.s{background:var(--sealT);color:var(--sealD)}
+.phone{position:relative;width:100%;aspect-ratio:600/1304;border-radius:34px;padding:10px;background:#1B1A17;box-shadow:0 40px 70px -40px rgba(27,26,23,.75)}
+.shots{display:flex;gap:24px;overflow-x:auto;padding:8px 24px 28px max(24px,calc((100vw - 1200px)/2 + 24px));scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots figure{flex:0 0 220px;margin:0;scroll-snap-align:start}
+.shots figcaption{margin-top:12px;font-size:15px;font-weight:600}
+.shots figcaption span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.step{display:flex;gap:20px;padding:28px 0;border-top:1px solid #3A3832}
+.step b.n{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #E2775F;color:#F2B4A3;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
+.sees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.sees{grid-template-columns:1fr}}
+.sees div{border-top:2px solid var(--ink);padding-top:18px}
+.sees h3{margin:0;font-size:21px;font-weight:700}
+.sees p{margin:8px 0 0;color:var(--ink2)}
+.sees ul{margin:10px 0 0;padding:0;list-style:none;font-size:15.5px}
+.sees li{padding:7px 0;border-top:1px solid var(--rule);color:var(--ink2)}
+.sees li b{color:var(--ink)}
+.yes{color:#2E6B45}.no{color:var(--seal)}
+
+.scr{container-type:inline-size;position:relative;width:100%;height:100%;overflow:hidden;border-radius:25px}
+.ui{--u:calc(100cqw/360);--paper:#F3EFE6;--paper2:#E9E3D6;--paper3:#DCD4C2;--ink:#1B1A17;--ink2:#4B473F;--ink3:#635E54;--rule:#CFC6B4;--seal:#A3341F;--onSeal:#FBF8F1;--blue:#234A73;--bOut:#1B1A17;--onOut:#F3EFE6;--card:rgba(255,255,255,.85);--grid:rgba(27,26,23,.05);
+  position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:'Plus Jakarta Sans','Be Vietnam Pro',sans-serif;font-size:calc(14*var(--u));line-height:1.35;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(24*var(--u)) calc(24*var(--u))}
+.ui.dark{--paper:#15140F;--paper2:#201E19;--paper3:#2D2A23;--ink:#EEE8DA;--ink2:#B9B2A2;--ink3:#948D7E;--rule:#38352D;--seal:#E2775F;--onSeal:#15140F;--blue:#93B6DD;--bOut:#DCD5C5;--onOut:#15140F;--card:rgba(32,30,25,.92);--grid:rgba(238,232,218,.04)}
+.ui *{box-sizing:border-box}
+.ui .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.ui .sb{flex:none;height:calc(30*var(--u));padding:0 calc(22*var(--u));display:flex;align-items:center;justify-content:space-between;font-size:calc(12.5*var(--u));font-weight:700}
+.ui .sb i{display:flex;gap:calc(5*var(--u));align-items:center}
+.ui .sb i b{display:block;width:calc(16*var(--u));height:calc(9*var(--u));border:calc(1.4*var(--u)) solid var(--ink);border-radius:calc(3*var(--u))}
+.ui .sb i em{display:block;width:calc(12*var(--u));height:calc(9*var(--u));background:linear-gradient(90deg,var(--ink) 0 22%,transparent 22% 39%,var(--ink) 39% 61%,transparent 61% 78%,var(--ink) 78%);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.ui .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(8*var(--u)) calc(20*var(--u)) calc(10*var(--u))}
+.ui .ib{width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;border:calc(1*var(--u)) solid var(--rule);display:flex;align-items:center;justify-content:center}
+.ui svg.ic{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ui .strip{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(7*var(--u)) calc(20*var(--u));border-top:calc(1*var(--u)) solid var(--rule);border-bottom:calc(1*var(--u)) solid var(--rule);font-size:calc(9.5*var(--u));color:var(--ink2)}
+.ui .dot{display:inline-block;width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:#2E8B57;margin-right:calc(6*var(--u));vertical-align:calc(1*var(--u))}
+.ui .list{flex:1;display:flex;flex-direction:column;gap:calc(10*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));overflow:hidden}
+.ui .doc{position:relative;background:var(--card);border:calc(1*var(--u)) solid var(--rule);border-radius:calc(12*var(--u));padding:calc(11*var(--u)) calc(14*var(--u)) calc(12*var(--u));overflow:hidden}
+.ui .doc.new{border:calc(1.5*var(--u)) solid var(--ink)}
+.ui .doc.new:after{content:"";position:absolute;top:0;right:0;width:calc(18*var(--u));height:calc(18*var(--u));background:var(--seal);clip-path:polygon(0 0,100% 0,100% 100%)}
+.ui .doc .top{display:flex;justify-content:space-between;align-items:center;font-size:calc(9.5*var(--u));color:var(--ink3)}
+.ui .stamp{font-size:calc(8.5*var(--u));font-weight:700;padding:calc(2*var(--u)) calc(6*var(--u));border-radius:calc(4*var(--u));border:calc(1.2*var(--u)) solid var(--blue);color:var(--blue);transform:rotate(-3deg)}
+.ui .stamp.un{border-style:dashed;border-color:var(--seal);color:var(--seal);transform:none}
+.ui .doc .row{display:flex;align-items:center;gap:calc(11*var(--u));margin-top:calc(9*var(--u))}
+.ui .av{flex:none;width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:var(--paper2);border:calc(1*var(--u)) solid var(--rule);display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-size:calc(17*var(--u));color:var(--ink)}
+.ui .who{flex:1;min-width:0}
+.ui .who b{display:block;font-size:calc(15*var(--u));font-weight:700;letter-spacing:-.01em}
+.ui .who span{display:block;font-size:calc(12.5*var(--u));color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui .meta{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:calc(5*var(--u));font-size:calc(9.5*var(--u));color:var(--ink3)}
+.ui .badge{min-width:calc(19*var(--u));height:calc(19*var(--u));padding:0 calc(5*var(--u));border-radius:calc(10*var(--u));background:var(--seal);color:var(--onSeal);font-size:calc(10.5*var(--u));font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0}
+.ui .fab{position:absolute;right:calc(18*var(--u));bottom:calc(78*var(--u));width:calc(52*var(--u));height:calc(52*var(--u));border-radius:calc(16*var(--u));background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 calc(8*var(--u)) calc(18*var(--u)) calc(-8*var(--u)) rgba(0,0,0,.45)}
+.ui .fab svg.ic{stroke:var(--paper)}
+.ui .tabs{flex:none;height:calc(64*var(--u));display:flex;justify-content:space-around;align-items:center;background:var(--paper2);border-top:calc(1*var(--u)) solid var(--rule);padding-bottom:calc(4*var(--u))}
+.ui .tab{display:flex;flex-direction:column;align-items:center;gap:calc(3*var(--u));font-size:calc(11*var(--u));color:var(--ink2);font-weight:600}
+.ui .tab .pill{width:calc(52*var(--u));height:calc(28*var(--u));border-radius:calc(14*var(--u));display:flex;align-items:center;justify-content:center}
+.ui .tab.on{color:var(--ink)}.ui .tab.on .pill{background:var(--paper3)}
+.ui .ch{flex:none;height:calc(56*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));padding:0 calc(12*var(--u));border-bottom:calc(1*var(--u)) solid var(--rule)}
+.ui .ch .av{width:calc(34*var(--u));height:calc(34*var(--u));font-size:calc(15*var(--u))}
+.ui .ch b{display:block;font-size:calc(15*var(--u));font-weight:700}
+.ui .ch span{display:block;font-size:calc(9*var(--u));color:var(--ink3)}
+.ui .note{margin:calc(12*var(--u)) calc(24*var(--u)) calc(4*var(--u));padding:calc(8*var(--u)) calc(12*var(--u));border:calc(1.2*var(--u)) dashed var(--ink3);border-radius:calc(8*var(--u));font-size:calc(11.5*var(--u));color:var(--ink2);text-align:center}
+.ui .msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(8*var(--u));padding:calc(10*var(--u)) calc(14*var(--u))}
+.ui .day{align-self:center;font-size:calc(9*var(--u));color:var(--ink3);margin:calc(4*var(--u)) 0}
+.ui .bb{max-width:76%;padding:calc(8*var(--u)) calc(12*var(--u)) calc(6*var(--u));border-radius:calc(18*var(--u));font-size:calc(14*var(--u))}
+.ui .bb small{display:block;text-align:right;font-family:'JetBrains Mono',monospace;font-size:calc(9*var(--u));margin-top:calc(3*var(--u));opacity:.7}
+.ui .bb.in{align-self:flex-start;background:var(--paper2);border-bottom-left-radius:calc(4*var(--u))}
+.ui .bb.out{align-self:flex-end;background:var(--bOut);color:var(--onOut);border-bottom-right-radius:calc(4*var(--u))}
+.ui .cmp{flex:none;display:flex;gap:calc(8*var(--u));align-items:center;padding:calc(8*var(--u)) calc(12*var(--u)) calc(16*var(--u))}
+.ui .cmp div{flex:1;height:calc(44*var(--u));border-radius:calc(22*var(--u));background:var(--paper2);border:calc(1*var(--u)) solid var(--rule);display:flex;align-items:center;padding:0 calc(16*var(--u));color:var(--ink3);font-size:calc(14*var(--u))}
+.ui .send{flex:none;width:calc(44*var(--u));height:calc(44*var(--u));border-radius:calc(14*var(--u));background:var(--ink);display:flex;align-items:center;justify-content:center}
+.ui .send svg.ic{stroke:var(--paper)}
+.ui .h1{font-size:calc(27*var(--u));font-weight:800;letter-spacing:-.02em;padding:calc(6*var(--u)) calc(20*var(--u)) calc(12*var(--u))}
+.ui .seg{display:flex;margin:0 calc(20*var(--u));border:calc(1*var(--u)) solid var(--rule);border-radius:calc(19*var(--u));overflow:hidden;height:calc(38*var(--u))}
+.ui .seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(6*var(--u));font-size:calc(13*var(--u));font-weight:600}
+.ui .seg span+span{border-left:calc(1*var(--u)) solid var(--rule)}
+.ui .seg .on{background:var(--paper3)}
+.ui .qrbox{margin:calc(18*var(--u)) auto 0;width:calc(252*var(--u));padding:calc(14*var(--u));background:#F6F2E9;border:calc(1*var(--u)) solid var(--rule);border-radius:calc(16*var(--u))}
+.ui .qrbox svg{display:block;width:100%;height:auto}
+.ui .timer{text-align:center;margin-top:calc(12*var(--u));font-size:calc(11*var(--u));color:var(--seal);font-weight:700}
+.ui .shield{display:flex;gap:calc(10*var(--u));margin:calc(12*var(--u)) calc(24*var(--u)) 0;font-size:calc(12*var(--u));color:var(--ink2);align-items:flex-start}
+.ui .shield svg.ic{flex:none;width:calc(18*var(--u));height:calc(18*var(--u));stroke:var(--blue)}
+.ui .btns{display:flex;gap:calc(8*var(--u));margin:calc(14*var(--u)) calc(20*var(--u)) 0}
+.ui .btn2{flex:1;height:calc(44*var(--u));border-radius:calc(22*var(--u));display:flex;align-items:center;justify-content:center;font-size:calc(13.5*var(--u));font-weight:700;border:calc(1.4*var(--u)) solid var(--ink)}
+.ui .btn2.solid{background:var(--ink);color:var(--paper)}
+.ui .vh{padding:calc(8*var(--u)) calc(24*var(--u)) 0}
+.ui .vh p{margin:0;font-size:calc(13*var(--u));color:var(--ink2)}
+.ui .sn{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(12*var(--u)) calc(10*var(--u));margin:calc(18*var(--u)) calc(24*var(--u)) 0;padding:calc(18*var(--u)) calc(16*var(--u));background:var(--card);border:calc(1*var(--u)) solid var(--rule);border-radius:calc(14*var(--u));font-family:'JetBrains Mono',monospace;font-size:calc(17*var(--u));font-weight:600;text-align:center;letter-spacing:.04em}
+.ui .foot{margin:calc(14*var(--u)) calc(24*var(--u)) 0;font-size:calc(11*var(--u));color:var(--ink3)}
+.ui .lock{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:calc(34*var(--u))}
+.ui .lock img{width:calc(66*var(--u));height:calc(66*var(--u))}
+.ui .lock h4{margin:calc(16*var(--u)) 0 0;font-size:calc(21*var(--u));font-weight:800;letter-spacing:-.02em}
+.ui .lock p{margin:calc(4*var(--u)) 0 0;font-size:calc(12.5*var(--u));color:var(--ink2)}
+.ui .dots{display:flex;gap:calc(14*var(--u));margin:calc(22*var(--u)) 0 calc(26*var(--u))}
+.ui .dots i{width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;border:calc(1.5*var(--u)) solid var(--ink)}
+.ui .dots i.f{background:var(--ink)}
+.ui .pad{display:grid;grid-template-columns:repeat(3,calc(68*var(--u)));gap:calc(12*var(--u)) calc(22*var(--u))}
+.ui .pad span{width:calc(68*var(--u));height:calc(68*var(--u));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(27*var(--u));font-weight:700;background:var(--paper2);border:calc(1*var(--u)) solid var(--rule)}
+.ui .pad span.e{background:none;border:0}
+.ui .pad span.e svg.ic{width:calc(30*var(--u));height:calc(30*var(--u))}
+</style>
+</head>
+<body>
+<div style="font-family: 'Be Vietnam Pro', sans-serif; color: #1B1A17; position: relative; isolation: isolate; font-size: 17px; line-height: 1.6">
+<div class="sig" aria-hidden="true">
+<span class="sg sr" style="top: 159px; width: 64px; height: 3px; border-radius: 2px; background: linear-gradient(to right, rgba(0,0,0,0), #A3341F); animation-duration: 11s; animation-delay: -2s"></span>
+<span class="sg sl" style="top: 399px; width: 64px; height: 3px; border-radius: 2px; background: linear-gradient(to left, rgba(0,0,0,0), #1FA968); animation-duration: 14s; animation-delay: -7s"></span>
+<span class="sg sr" style="top: 639px; width: 64px; height: 3px; border-radius: 2px; background: linear-gradient(to right, rgba(0,0,0,0), #F08A24); animation-duration: 13s; animation-delay: -4s"></span>
+<span class="sg sd" style="left: 319px; width: 3px; height: 64px; border-radius: 2px; background: linear-gradient(to bottom, rgba(0,0,0,0), #A3341F); animation-duration: 10s; animation-delay: -3s"></span>
+<span class="sg sd" style="left: 999px; width: 3px; height: 64px; border-radius: 2px; background: linear-gradient(to bottom, rgba(0,0,0,0), #1FA968); animation-duration: 12s; animation-delay: -8s"></span>
+<span class="sg p1" style="width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #A3341F; box-shadow: 0 0 10px 2px #A3341F; animation-duration: 9s; animation-delay: -2s"></span>
+<span class="sg p2" style="width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #1FA968; box-shadow: 0 0 10px 2px #1FA968; animation-duration: 11s; animation-delay: -6s"></span>
+</div>
+
+<div class="home-bar">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 40px">
+<a href="https://duconmang.io.vn/">← Về trang chủ duconmang.io.vn</a>
+<span style="display: flex; gap: 16px; align-items: center"><span style="color: #ADA696">Một sản phẩm của duconmang</span><a href="/" hreflang="en" lang="en">English</a></span>
+</div>
+</div>
+
+<header style="border-bottom: 1px solid #CFC6B4">
+<nav aria-label="Chính" class="wrap" style="padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Kín Inbox">
+<img src="/assets/kin.svg" alt="" style="width: 40px; height: 40px; border-radius: 10px">
+<img src="/assets/lockup-paper.svg" alt="Kín Inbox" style="height: 38px; width: auto">
+</a>
+<div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="#tinh-nang" style="text-decoration: none; padding: 10px 0">Tính năng</a>
+<a href="#ket-ban" style="text-decoration: none; padding: 10px 0">Kết bạn</a>
+<a href="#bao-mat" style="text-decoration: none; padding: 10px 0">Bảo mật</a>
+<a href="#co-gi-moi" style="text-decoration: none; padding: 10px 0">Có gì mới</a>
+<a href="/vi/privacy/" style="text-decoration: none; padding: 10px 0">Quyền riêng tư</a>
+</div>
+<a href="#nhan-app" class="btn solid sm">Nhận app</a>
+</nav>
+</header>
+
+<main id="top">
+
+<section class="wrap" style="padding-top: 64px; padding-bottom: 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 480px; min-width: 0">
+<p class="in" style="margin: 0 0 20px"><span class="tag s" style="font-size: 14px"><span class="led" style="width: 8px; height: 8px; border-radius: 50%; background: #1FA968"></span>Bản thử nội bộ · Android & iPhone</span></p>
+<h1 class="d in" style="--d: .1s; margin: 0; font-size: clamp(44px, 6.2vw, 82px); line-height: 0.98; font-weight: 780; letter-spacing: -0.035em; max-width: 13ch">Tin nhắn chỉ hai người đọc được.</h1>
+<p class="in" style="--d: .25s; margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #4B473F; max-width: 33em">Kín Inbox gửi tin thẳng từ máy này sang máy kia, mã hóa đầu-cuối. Không số điện thoại, không tài khoản, không tải danh bạ. Bạn chỉ kết bạn bằng mã QR hoặc link dùng một lần.</p>
+<div class="in" style="--d: .4s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+<a href="#nhan-app" class="btn seal">Nhận bản thử</a>
+<a href="#ket-ban" class="btn line">Cách hoạt động</a>
+</div>
+<p class="in" style="--d: .5s; margin: 16px 0 0; font-size: 14px; color: #635E54">Phiên bản 0.5.1 · Android 8 trở lên · iOS 17 trở lên</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; gap: 22px; align-items: flex-end">
+<div class="in" style="--d: .3s; flex: 0 1 260px"><div class="phone" role="img" aria-label="Hộp thư của Kín Inbox: mỗi cuộc trò chuyện là một hồ sơ giấy có mã HS, con dấu đã xác minh hoặc chưa xác minh, và số tin chưa đọc"><div class="scr"><div class="ui"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="hd"><img src="/assets/lockup-paper.svg" alt="" style="height:calc(30*var(--u));width:auto"><div class="ib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></div></div>
+<div class="strip mono"><span><span class="dot"></span>Relay riêng · đã kết nối</span><span>5 hồ sơ</span></div>
+<div class="list"><div class="doc new"><div class="top mono"><span>HS-7F3A·91C2</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">L</div><div class="who"><b>Lan Anh</b><span>Ok, tối nay 8h họp nhé</span></div><div class="meta mono"><span>14:05</span><span class="badge">2</span></div></div></div><div class="doc"><div class="top mono"><span>HS-2B90·E4D7</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">Q</div><div class="who"><b>Minh Quân</b><span>Bạn: Đã gửi bản cuối rồi</span></div><div class="meta mono"><span>11:32</span><span>✓✓</span></div></div></div><div class="doc"><div class="top mono"><span>HS-C15E·0A68</span><span class="stamp mono un">Chưa xác minh</span></div>
+<div class="row"><div class="av">P</div><div class="who"><b>Hà Phương</b><span>Chào bạn, mình là Phương</span></div><div class="meta mono"><span>HÔM QUA</span></div></div></div><div class="doc"><div class="top mono"><span>HS-91AD·37F0</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">K</div><div class="who"><b>Tuấn Kiệt</b><span>Bạn: Nhận được rồi nhé</span></div><div class="meta mono"><span>T2</span><span>✓✓</span></div></div></div><div class="doc"><div class="top mono"><span>HS-5E62·B81C</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">T</div><div class="who"><b>Thu Trang</b><span>Hẹn cà phê sáng mai</span></div><div class="meta mono"><span>24/11</span></div></div></div></div>
+<div class="fab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+<div class="tabs"><div class="tab on"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></div>Hộp thư</div><div class="tab"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 7v6M15.5 10h6"/></svg></div>Kết bạn</div><div class="tab"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></div>Cài đặt</div></div></div></div></div></div>
+<div class="in" style="--d: .45s; flex: 0 1 210px; margin-bottom: 40px"><div class="phone" role="img" aria-label="Màn trò chuyện: ghi chú mã hóa đầu-cuối, bong bóng tin và dấu ✓✓ đã nhận"><div class="scr"><div class="ui"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="ch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><div class="av">L</div><div style="flex:1"><b>Lan Anh</b><span class="mono">Trực tiếp · P2P</span></div><svg class="ic" viewBox="0 0 24 24" style="stroke:var(--blue)"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+<div class="note">Tin nhắn mã hóa đầu-cuối. Chỉ máy của hai bạn đọc được.</div>
+<div class="msgs">
+<div class="day mono">Hôm qua</div>
+<div class="bb out">Mai em rảnh buổi chiều không?<small>21:40 ✓✓</small></div>
+<div class="bb in">Rảnh ạ, có gì anh nhắn em nhé<small>21:44</small></div>
+<div class="day mono">Hôm nay</div>
+<div class="bb in">Chiều nay anh gửi bản hợp đồng chưa?<small>14:02</small></div>
+<div class="bb out">Gửi rồi, em xem giúp anh nhé<small>14:03 ✓✓</small></div>
+<div class="bb in">Ok, tối nay 8h họp nhé<small>14:05</small></div>
+<div class="bb out">Chốt 8h. Hẹn gặp em<small>14:06 ✓</small></div>
+</div>
+<div class="cmp"><div>Viết tin nhắn…</div><span class="send"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6"/></svg></span></div></div></div></div></div>
+</div>
+</section>
+
+<section id="tinh-nang" class="wrap" style="padding-top: 48px; padding-bottom: 96px">
+<h2 class="d rv" style="margin: 0 0 12px; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; font-weight: 760; letter-spacing: -0.03em">Riêng tư từ thiết kế, không phải từ lời hứa</h2>
+<p class="rv" style="margin: 0 0 40px; color: #4B473F; max-width: 40em">Máy chủ của Kín Inbox chỉ chuyển và giữ hộ dữ liệu đã niêm phong. Khóa để mở tin chỉ nằm trên hai chiếc điện thoại.</p>
+<div class="grid6">
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #82291A"></div>
+<span class="tag s">Lõi</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1; color: #A3341F">Từ máy tới máy</h3>
+<p style="margin: 0; color: #4B473F">Tin đi thẳng giữa hai thiết bị qua QUIC/TLS 1.3, hai đầu xác thực bằng khóa của chính mỗi máy. Không đi thẳng được thì relay riêng chỉ chuyển tiếp gói đã mã hóa.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #82291A"></div>
+<span class="tag s">Lõi</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1; color: #A3341F">Không số điện thoại</h3>
+<p style="margin: 0; color: #4B473F">Danh tính là một cặp khóa sinh ngay trên máy. Không số điện thoại, không e-mail, không tài khoản, không tải danh bạ lên đâu cả.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #82291A"></div>
+<span class="tag s">Lõi</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1; color: #A3341F">Kết bạn bằng QR</h3>
+<p style="margin: 0; color: #4B473F">Chỉ kết bạn được bằng mã QR hoặc link mời dùng một lần, hết hạn sau 10 phút. Người lạ không có cách nào nhắn cho bạn.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #CFC6B4"></div>
+<span class="tag k">Xác minh</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1">Mã an toàn</h3>
+<p style="margin: 0; color: #4B473F">So 60 chữ số trên hai máy để chắc không ai chen vào giữa. Khớp thì hồ sơ được đóng dấu “Đã xác minh” màu xanh mực.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #CFC6B4"></div>
+<span class="tag k">Khi máy kia tắt</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1">Mailbox niêm phong</h3>
+<p style="margin: 0; color: #4B473F">Máy kia tắt app thì tin được niêm phong (XChaCha20 + BLAKE3) và chờ trên mailbox tối đa 14 ngày. Tới máy kia thì ✓ thành ✓✓.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #CFC6B4"></div>
+<span class="tag k">Thông báo</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1">Push không nội dung</h3>
+<p style="margin: 0; color: #4B473F">Thông báo chỉ báo “Bạn có thư mới”: không tên người gửi, không nội dung. Tin chỉ hiện sau khi mở khóa app.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #CFC6B4"></div>
+<span class="tag k">Khóa máy</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1">PIN và sinh trắc học</h3>
+<p style="margin: 0; color: #4B473F">Khóa bằng PIN (PBKDF2, 120k vòng) và vân tay / Face ID, tự khóa sau 1 hoặc 5 phút. Android chặn chụp màn hình; iOS che nội dung khi chuyển app.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #CFC6B4"></div>
+<span class="tag k">Trên máy</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1">Lịch sử được mã hóa</h3>
+<p style="margin: 0; color: #4B473F">Lịch sử tin trên máy được mã hóa bằng khóa giữ trong Android Keystore hoặc iOS Keychain. Xóa sạch mọi thứ chỉ bằng một nút.</p>
+</article>
+<article class="sheet card rv" style="--f: 40px; grid-column: span 2"><div class="fold" style="background: #CFC6B4"></div>
+<span class="tag k">Giao diện</span>
+<h3 class="d" style="margin: 0; font-size: 27px; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1">Giấy & mực, hai thứ tiếng</h3>
+<p style="margin: 0; color: #4B473F">Hộp thư dạng hồ sơ giấy, sáng hoặc tối, chuyển Việt – Anh ngay trong app. Font nhúng sẵn, không tải gì từ bên ngoài.</p>
+</article>
+</div>
+</section>
+
+<section aria-label="Màn hình ứng dụng" style="padding-bottom: 88px">
+<div class="shots">
+<figure><div class="phone" role="img" aria-label="Màn Kết bạn: mã QR dùng một lần, đếm ngược thời gian hết hạn"><div class="scr"><div class="ui"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="h1" style="padding-top:calc(14*var(--u))">Kết bạn</div>
+<div class="seg"><span class="on"><svg class="ic" style="width:calc(16*var(--u));height:calc(16*var(--u))" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mã của tôi</span><span>Quét mã</span></div>
+<div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#F6F2E9" d="M0 0h29v29H0z"/><path stroke="#1B1A17" d="M0 0.5h7m3 0h2m3 0h6m1 0h7M0 1.5h1m5 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h2m4 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m2 0h5m2 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m1 0h7m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m3 0h2m1 0h1m4 0h1M0 8.5h1m1 0h5m3 0h2m2 0h2m1 0h3m2 0h5M2 9.5h4m1 0h1m2 0h1m4 0h10m3 0h1M1 10.5h1m1 0h2m1 0h2m3 0h2m4 0h1m4 0h1M2 11.5h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1M0 12.5h5m1 0h1m3 0h1m1 0h1m3 0h2m1 0h1m5 0h2M1 13.5h1m5 0h1m4 0h4m1 0h4m1 0h3m3 0h1M4 14.5h1m1 0h1m2 0h1m3 0h4m1 0h1m1 0h3m2 0h2M0 15.5h1m1 0h2m4 0h2m3 0h1m1 0h1m3 0h3m1 0h1m3 0h1M3 16.5h2m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2M0 17.5h1m3 0h1m4 0h1m2 0h1m2 0h10m1 0h1m1 0h1M0 18.5h1m3 0h3m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M0 19.5h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m4 0h1M0 20.5h1m1 0h1m1 0h1m1 0h2m4 0h1m4 0h2m1 0h5m1 0h3M8 21.5h8m1 0h2m1 0h1m3 0h5M0 22.5h7m3 0h2m1 0h5m1 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m3 0h1m3 0h1M0 24.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m3 0h2m5 0h1m5 0h2M0 26.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h7M0 27.5h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1M0 28.5h7m1 0h2m3 0h2m2 0h1m1 0h1m1 0h1m4 0h1"/></svg>
+</div>
+<div class="timer mono">Hết hạn sau 09:42</div>
+<div class="shield"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Mã dùng một lần. Chỉ đưa cho người bạn muốn kết bạn, trực tiếp hoặc qua kênh tin cậy.</span></div>
+<div class="btns"><span class="btn2">Sao chép link</span><span class="btn2 solid">Mã mới</span></div>
+<div style="flex:1"></div>
+<div class="tabs"><div class="tab"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></div>Hộp thư</div><div class="tab on"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 7v6M15.5 10h6"/></svg></div>Kết bạn</div><div class="tab"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></div>Cài đặt</div></div></div></div></div><figcaption>Kết bạn<span>QR dùng một lần, hết hạn 10 phút</span></figcaption></figure>
+<figure><div class="phone" role="img" aria-label="Màn Mã an toàn: 12 nhóm 5 chữ số để so trên hai máy"><div class="scr"><div class="ui"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="ch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><div style="flex:1"><b>Mã an toàn</b><span class="mono">Lan Anh</span></div></div>
+<div class="vh" style="padding-top:calc(18*var(--u))"><p>Mở màn này trên máy của Lan Anh và so từng nhóm số. Khớp hết nghĩa là không ai chen vào giữa.</p></div>
+<div class="sn"><span>31842</span><span>07715</span><span>62940</span><span>18853</span><span>44027</span><span>95316</span><span>20581</span><span>73649</span><span>05172</span><span>88430</span><span>61295</span><span>39064</span></div>
+<div class="btns" style="margin-top:calc(20*var(--u))"><span class="btn2 solid">Đánh dấu đã xác minh</span></div>
+<div class="foot">Hoặc quét mã QR của nhau khi gặp mặt.</div>
+</div></div></div><figcaption>Mã an toàn<span>So 60 chữ số, đóng dấu xác minh</span></figcaption></figure>
+<figure><div class="phone" role="img" aria-label="Màn khóa: nhập mã PIN hoặc dùng vân tay, Face ID"><div class="scr"><div class="ui"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="lock"><img src="/assets/kin-icon.svg" alt="" style="border-radius:calc(15*var(--u))">
+<h4>Nhập mã PIN</h4><p>hoặc dùng vân tay / Face ID</p>
+<div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+<div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="e"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20c-1-2-1.5-4-1.5-7a5.5 5.5 0 0 1 11 0"/><path d="M11.5 21c-.8-2.2-1.2-4.6-1.2-8a1.7 1.7 0 0 1 3.4 0c0 2.4.4 4.8 1.3 7"/><path d="M17.5 17c.2-1.3.2-2.6 0-4"/></svg></span><span>0</span><span class="e"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></span></div>
+</div></div></div></div><figcaption>Khóa app<span>PIN, vân tay, Face ID</span></figcaption></figure>
+<figure><div class="phone" role="img" aria-label="Màn trò chuyện với Lan Anh"><div class="scr"><div class="ui"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="ch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><div class="av">L</div><div style="flex:1"><b>Lan Anh</b><span class="mono">Trực tiếp · P2P</span></div><svg class="ic" viewBox="0 0 24 24" style="stroke:var(--blue)"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+<div class="note">Tin nhắn mã hóa đầu-cuối. Chỉ máy của hai bạn đọc được.</div>
+<div class="msgs">
+<div class="day mono">Hôm qua</div>
+<div class="bb out">Mai em rảnh buổi chiều không?<small>21:40 ✓✓</small></div>
+<div class="bb in">Rảnh ạ, có gì anh nhắn em nhé<small>21:44</small></div>
+<div class="day mono">Hôm nay</div>
+<div class="bb in">Chiều nay anh gửi bản hợp đồng chưa?<small>14:02</small></div>
+<div class="bb out">Gửi rồi, em xem giúp anh nhé<small>14:03 ✓✓</small></div>
+<div class="bb in">Ok, tối nay 8h họp nhé<small>14:05</small></div>
+<div class="bb out">Chốt 8h. Hẹn gặp em<small>14:06 ✓</small></div>
+</div>
+<div class="cmp"><div>Viết tin nhắn…</div><span class="send"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6"/></svg></span></div></div></div></div><figcaption>Trò chuyện<span>✓ tới mailbox, ✓✓ tới máy</span></figcaption></figure>
+<figure><div class="phone" role="img" aria-label="Hộp thư ở giao diện tối"><div class="scr"><div class="ui dark"><div class="sb"><span>9:41</span><i><em></em><b></b></i></div>
+<div class="hd"><img src="/assets/lockup-ink.svg" alt="" style="height:calc(30*var(--u));width:auto"><div class="ib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></div></div>
+<div class="strip mono"><span><span class="dot"></span>Relay riêng · đã kết nối</span><span>5 hồ sơ</span></div>
+<div class="list"><div class="doc new"><div class="top mono"><span>HS-7F3A·91C2</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">L</div><div class="who"><b>Lan Anh</b><span>Ok, tối nay 8h họp nhé</span></div><div class="meta mono"><span>14:05</span><span class="badge">2</span></div></div></div><div class="doc"><div class="top mono"><span>HS-2B90·E4D7</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">Q</div><div class="who"><b>Minh Quân</b><span>Bạn: Đã gửi bản cuối rồi</span></div><div class="meta mono"><span>11:32</span><span>✓✓</span></div></div></div><div class="doc"><div class="top mono"><span>HS-C15E·0A68</span><span class="stamp mono un">Chưa xác minh</span></div>
+<div class="row"><div class="av">P</div><div class="who"><b>Hà Phương</b><span>Chào bạn, mình là Phương</span></div><div class="meta mono"><span>HÔM QUA</span></div></div></div><div class="doc"><div class="top mono"><span>HS-91AD·37F0</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">K</div><div class="who"><b>Tuấn Kiệt</b><span>Bạn: Nhận được rồi nhé</span></div><div class="meta mono"><span>T2</span><span>✓✓</span></div></div></div><div class="doc"><div class="top mono"><span>HS-5E62·B81C</span><span class="stamp mono">Đã xác minh</span></div>
+<div class="row"><div class="av">T</div><div class="who"><b>Thu Trang</b><span>Hẹn cà phê sáng mai</span></div><div class="meta mono"><span>24/11</span></div></div></div></div>
+<div class="fab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+<div class="tabs"><div class="tab on"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></div>Hộp thư</div><div class="tab"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 7v6M15.5 10h6"/></svg></div>Kết bạn</div><div class="tab"><div class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></div>Cài đặt</div></div></div></div></div><figcaption>Giao diện tối<span>Theo hệ thống hoặc tự chọn</span></figcaption></figure>
+</div>
+</section>
+
+<section id="ket-ban" style="background: #1B1A17; color: #ECE6D8">
+<div class="wrap" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 48px 72px">
+<div style="flex: 1 1 340px; max-width: 460px">
+<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 780; letter-spacing: -0.035em; color: #FFFFFF">Kết bạn trong ba bước. Trực tiếp.</h2>
+<p style="margin: 24px 0 0; color: #ADA696">Không có danh bạ, không có tìm kiếm theo tên hay số. Hai người chỉ nối được với nhau khi một người đưa mã cho người kia.</p>
+<p style="margin: 28px 0 0"><img src="/assets/slogan-paper.svg" alt="kín in the box." style="height: 34px; width: auto; filter: invert(1) hue-rotate(180deg) brightness(1.05)"></p>
+</div>
+<ol style="flex: 999 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0">
+<li class="step rv"><b class="n">1</b><div><h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">Tạo danh tính</h3><p style="margin: 6px 0 0; color: #ADA696">Chọn tên hiển thị và mã PIN. Khóa danh tính được sinh ngay trên máy, không gửi đi đâu.</p></div></li>
+<li class="step rv"><b class="n">2</b><div><h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">Đưa mã QR hoặc link một lần</h3><p style="margin: 6px 0 0; color: #ADA696">Người kia quét mã trong tab Kết bạn. Mã chỉ dùng được một lần và hết hạn sau 10 phút.</p></div></li>
+<li class="step rv" style="border-bottom: 1px solid #3A3832"><b class="n">3</b><div><h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">So mã an toàn</h3><p style="margin: 6px 0 0; color: #ADA696">Nếu kết bạn qua link gửi từ xa, hãy so mã an toàn trên hai máy. Khớp là hồ sơ được đóng dấu đã xác minh.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="bao-mat" class="wrap" style="padding-top: 104px; padding-bottom: 96px">
+<h2 class="d rv" style="margin: 0 0 12px; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; font-weight: 760; letter-spacing: -0.03em; max-width: 18ch">Máy chủ thấy gì, không thấy gì</h2>
+<p class="rv" style="margin: 0 0 40px; color: #4B473F; max-width: 44em">Kín Inbox dùng ba thành phần “câm” chạy trên máy chủ riêng của tác giả. Không thành phần nào có khóa để mở tin.</p>
+<div class="sees">
+<div class="rv"><h3>Relay</h3><p>Chuyển tiếp gói QUIC đã mã hóa khi hai máy không nối thẳng được.</p><ul>
+<li><b class="no">Không thấy</b> · nội dung, tên, danh bạ</li>
+<li><b>Thấy</b> · địa chỉ IP, khóa công khai của máy, thời điểm và dung lượng</li></ul></div>
+<div class="rv"><h3>Mailbox</h3><p>Giữ hộ tin đã niêm phong khi máy kia đang tắt app, xóa ngay khi nhận hoặc sau 14 ngày.</p><ul>
+<li><b class="no">Không thấy</b> · nội dung, ai gửi cho ai</li>
+<li><b>Thấy</b> · mã hộp thư trông như số ngẫu nhiên, kích thước blob, IP</li></ul></div>
+<div class="rv"><h3>Thông báo đẩy</h3><p>Mailbox nhờ Firebase (Google) và APNs (Apple) đánh thức máy nhận.</p><ul>
+<li><b class="no">Không thấy</b> · người gửi, nội dung</li>
+<li><b>Thấy</b> · một thông báo chung “Bạn có thư mới” gửi tới máy</li></ul></div>
+</div>
+<div class="rv" style="margin-top: 48px; padding: 26px 28px; border: 1.5px dashed #635E54; border-radius: 14px; max-width: 860px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Giới hạn của bản thử nội bộ</h3>
+<ul style="margin: 10px 0 0; padding-left: 20px; color: #4B473F">
+<li>Tin chờ trên mailbox chưa có forward secrecy: ai lấy được khóa danh tính thì mở được các blob cũ còn nằm trên mailbox. Triple Ratchet (theo thiết kế của Signal) đang được làm.</li>
+<li>Mỗi danh tính dùng trên một máy. Chưa có nhóm chat, gửi file hay cuộc gọi.</li>
+<li>Mã nguồn chưa được kiểm toán bảo mật độc lập.</li>
+</ul>
+<p style="margin: 14px 0 0; font-size: 15px"><a href="/vi/privacy/">Đọc chính sách quyền riêng tư đầy đủ</a></p>
+</div>
+</section>
+
+<section id="co-gi-moi" class="wrap" style="padding-top: 88px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #A3341F">Kín Inbox 0.5.1</p>
+<h2 class="d rv" style="margin: 0 0 16px; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.04; font-weight: 760; letter-spacing: -0.03em">Có gì mới</h2>
+<ul style="list-style: none; padding: 0; margin: 0 0 28px; max-width: 60ch"><li style="padding: 14px 0; border-top: 1px solid #CFC6B4"><b style="display: block; color: #1B1A17"><span class="m" style="font-size: 13px; color: #A3341F; margin-right: 8px">0.5.1</span>Sửa lỗi app tự tắt khi bấm gửi</b><span style="color: #4B473F">Sửa lỗi app tự tắt khi bấm gửi sau khi được khởi động lại bởi thông báo đẩy. Bản iOS đầu tiên (SwiftUI) có đủ màn hình như Android.</span></li><li style="padding: 14px 0; border-top: 1px solid #CFC6B4"><b style="display: block; color: #1B1A17"><span class="m" style="font-size: 13px; color: #A3341F; margin-right: 8px">0.5.0</span>Thông báo đẩy, biên nhận ✓✓</b><span style="color: #4B473F">App đã tắt vẫn báo “Bạn có thư mới”. Tin chờ trên mailbox đổi ✓ thành ✓✓ khi máy kia đã nhận.</span></li><li style="padding: 14px 0; border-top: 1px solid #CFC6B4"><b style="display: block; color: #1B1A17"><span class="m" style="font-size: 13px; color: #A3341F; margin-right: 8px">0.4.0</span>Relay riêng và mailbox</b><span style="color: #4B473F">Tắt hết dịch vụ công cộng, dùng relay tự host. Máy kia tắt app thì tin chờ niêm phong trên mailbox.</span></li><li style="padding: 14px 0; border-top: 1px solid #CFC6B4"><b style="display: block; color: #1B1A17"><span class="m" style="font-size: 13px; color: #A3341F; margin-right: 8px">0.3.0</span>Tên mới: Kín Inbox</b><span style="color: #4B473F">Icon, logo và màn khởi động mới nhấn vào chữ “in”.</span></li></ul>
+</div>
+<figure style="flex: 0 1 340px; margin: 0 auto">
+<video controls playsinline preload="none" poster="/assets/video/kin-inbox-60s-vi.jpg" width="1080" height="1920" style="width: 100%; height: auto; aspect-ratio: 9/16; border-radius: 24px; background: #E9E3D6; box-shadow: 0 40px 70px -44px rgba(27,26,23,.6)"><source src="/assets/video/kin-inbox-60s-vi.mp4" type="video/mp4"></video>
+<figcaption style="margin-top: 12px; font-size: 14px; color: #635E54">Kín Inbox trong 60 giây</figcaption>
+</figure>
+</section>
+
+<section id="nhan-app" style="background: rgba(233, 227, 214, 0.85); border-top: 1px solid #CFC6B4">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 88px">
+<h2 class="d rv" style="margin: 0 0 12px; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; font-weight: 760; letter-spacing: -0.03em">Nhận Kín Inbox</h2>
+<p class="rv" style="margin: 0 0 40px; color: #4B473F; max-width: 44em">Kín Inbox đang là bản thử nội bộ, chưa có trên Google Play hay App Store. Gửi e-mail để được mời dùng thử.</p>
+<div class="grid6">
+<article class="sheet card rv" style="--f: 44px; grid-column: span 3; padding: 32px"><div class="fold" style="background: #82291A"></div>
+<div style="height: 6px; width: 64px; border-radius: 3px; background: #A3341F"></div>
+<p style="margin: 0; font-size: 14px; color: #635E54">Android 8 trở lên</p>
+<h3 class="d" style="margin: 0; font-size: 36px; font-weight: 760; letter-spacing: -0.03em; line-height: 1.05; color: #A3341F">Android 0.5.1</h3>
+<p style="margin: 0; color: #4B473F">Tệp APK gửi riêng cho người được mời, kèm mã SHA-256 để đối chiếu trước khi cài.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px">
+<a href="mailto:duconmang43@gmail.com?subject=Xin%20d%C3%B9ng%20th%E1%BB%AD%20K%C3%ADn%20Inbox%20Android" class="btn seal sm">Xin bản Android</a>
+</div>
+</article>
+<article class="sheet card rv" style="--f: 44px; grid-column: span 3; padding: 32px"><div class="fold" style="background: #CFC6B4"></div>
+<div style="height: 6px; width: 64px; border-radius: 3px; background: #1B1A17"></div>
+<p style="margin: 0; font-size: 14px; color: #635E54">iPhone, iOS 17 trở lên</p>
+<h3 class="d" style="margin: 0; font-size: 36px; font-weight: 760; letter-spacing: -0.03em; line-height: 1.05">iPhone</h3>
+<p style="margin: 0; color: #4B473F">Bản iOS viết bằng SwiftUI, cùng giao diện với Android, đang được hoàn thiện. Sẽ mời dùng thử qua TestFlight.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px">
+<a href="mailto:duconmang43@gmail.com?subject=Xin%20d%C3%B9ng%20th%E1%BB%AD%20K%C3%ADn%20Inbox%20iPhone" class="btn solid sm">Đăng ký TestFlight</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="lien-he" class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: flex-end">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 class="d" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.04; font-weight: 760; letter-spacing: -0.03em">Góp ý, báo lỗi</h2>
+<p style="margin: 14px 0 0; color: #4B473F; max-width: 34em">Gửi e-mail kèm loại máy, phiên bản hệ điều hành, phiên bản Kín Inbox (Cài đặt → Giới thiệu) và mô tả ngắn. Đừng gửi ảnh chụp nội dung tin nhắn.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="mailto:duconmang43@gmail.com" class="btn solid">duconmang43@gmail.com</a>
+<a href="https://duconmang.io.vn/" class="btn line">Các sản phẩm khác</a>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #CFC6B4">
+<div class="wrap" style="padding-top: 28px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #635E54">
+<p style="margin: 0">© 2026 Kín Inbox · <a href="https://duconmang.io.vn/" style="color: #635E54">duconmang.io.vn</a></p>
+<p style="margin: 0"><a href="/vi/privacy/" style="color: #635E54">Quyền riêng tư</a> · <a href="/vi/#bao-mat" style="color: #635E54">Bảo mật</a> · <span class="m" style="font-size: 12px">kín <span style="color: #A3341F">in</span> the box.</span></p>
+</div>
+</footer>
+</div>
+<script src="/assets/stats.js" data-site="kinbox" defer></script>
+<script src="/assets/donate.js" data-qr-base="https://duconmang.io.vn/qr/" defer></script>
+</body>
+</html>
