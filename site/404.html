@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: chỉ chạy script của chính trang; bộ đếm gọi Firestore; hộp ủng hộ nhúng duconmang.io.vn/qr. GitHub Pages không cho đặt header nên dùng thẻ meta (frame-ancestors không áp dụng qua meta). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://firestore.googleapis.com; frame-src https://duconmang.io.vn; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Không tìm thấy trang · Page not found · Kín Inbox</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1B1A17">

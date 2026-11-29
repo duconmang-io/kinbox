@@ -1,0 +1,37 @@
+// Mẫu Firestore Security Rules cho bộ đếm lượt xem / lượt tải của các trang duconmang.io.vn
+// (project nashubs-89d0e, ghi bởi assets/stats.js, không đăng nhập).
+//
+// CÁCH DÙNG: Firebase Console → Firestore → Rules. GIỮ NGUYÊN các match khác đang có
+// (NasHubs, quyên góp…), chỉ thay riêng khối `match /webCounters/{id}` bằng khối dưới đây,
+// rồi bấm "Publish". Có thể thử trước bằng nút "Rules Playground".
+//
+// Mỗi lần ghi, stats.js chỉ cộng 1 vào trường `n` của tài liệu
+//   webCounters/d<yyyymmdd>_<site>_<pv|uv|dl>_<khóa>
+// Khối này chỉ cho đúng việc đó, không cho đọc/xóa, không cho ghi trường khác hay số khác.
+//
+// Danh sách trang được đếm: thêm tên mới vào SITES khi có trang mới
+// (kinbox bị thiếu ở rules hiện tại nên mọi lượt đếm của kinbox đang bị từ chối, HTTP 403).
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ... các match hiện có giữ nguyên ...
+
+    match /webCounters/{id} {
+      function SITES() { return 'home|nashubs|officelab|kinbox|linkmap'; }
+      function validId() {
+        return id.matches('^d20[0-9]{6}_(' + SITES() + ')_(pv|uv|dl)_[a-z0-9-]{1,40}$');
+      }
+      function onlyN() { return request.resource.data.keys().hasOnly(['n']); }
+
+      // Tài liệu mới: phải bắt đầu từ 1.
+      allow create: if validId() && onlyN() && request.resource.data.n == 1;
+      // Tài liệu có sẵn: chỉ được cộng đúng 1.
+      allow update: if validId() && onlyN() && request.resource.data.n == resource.data.n + 1;
+      // Không ai đọc/xóa từ trình duyệt; xem số liệu trong Firebase Console
+      // (hoặc giữ nguyên quy tắc đọc hiện có nếu đang có trang thống kê đăng nhập).
+      allow read, delete: if false;
+    }
+  }
+}
