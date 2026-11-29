@@ -222,7 +222,7 @@ ${homeBar(T, lang, other)}
 <nav aria-label="${T('Chính', 'Main')}" class="wrap" style="padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Kín Inbox">
 <img src="/assets/kin.svg" alt="" style="width: 40px; height: 40px; border-radius: 10px">
-<img src="/assets/lockup-paper.svg" alt="Kín Inbox" style="height: 38px; width: auto">
+<img src="/assets/lockup-paper.svg?v=2" alt="Kín Inbox" style="height: 38px; width: auto">
 </a>
 <div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
 <a href="#${id.feat}" style="text-decoration: none; padding: 10px 0">${T('Tính năng', 'Features')}</a>
@@ -406,7 +406,7 @@ function privacy(lang) {
 ${homeBar(T, lang, other)}
 <header style="border-bottom: 1px solid #CFC6B4">
 <nav aria-label="${T('Chính', 'Main')}" class="wrap" style="padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<a href="${pre}/" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="${T('Về trang Kín Inbox', 'Back to Kín Inbox')}"><img src="/assets/kin.svg" alt="" style="width: 36px; height: 36px; border-radius: 9px"><img src="/assets/lockup-paper.svg" alt="Kín Inbox" style="height: 32px; width: auto"></a>
+<a href="${pre}/" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="${T('Về trang Kín Inbox', 'Back to Kín Inbox')}"><img src="/assets/kin.svg" alt="" style="width: 36px; height: 36px; border-radius: 9px"><img src="/assets/lockup-paper.svg?v=2" alt="Kín Inbox" style="height: 32px; width: auto"></a>
 <a href="${pre}/" class="btn line sm">${T('← Trang Kín Inbox', '← Kín Inbox home')}</a>
 </nav>
 </header>

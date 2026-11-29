@@ -110,7 +110,7 @@ function tabs(T, on) {
 }
 
 export function inbox(T, dark = false) {
-  const lock = dark ? 'lockup-ink.svg' : 'lockup-paper.svg';
+  const lock = dark ? 'lockup-ink.svg?v=2' : 'lockup-paper.svg?v=2';
   const docs = [
     { code: 'HS-7F3A·91C2', ok: true, i: 'L', name: 'Lan Anh', last: T('Ok, tối nay 8h họp nhé', 'OK, meeting at 8 tonight'), time: '14:05', n: 2 },
     { code: 'HS-2B90·E4D7', ok: true, i: 'Q', name: 'Minh Quân', last: T('Bạn: Đã gửi bản cuối rồi', 'You: Sent the final draft'), time: '11:32', tick: '✓✓' },
