@@ -11,7 +11,7 @@ const QRCode = require('qrcode');
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const ORIGIN = 'https://kinbox.duconmang.io.vn';
-const VERSION = '0.5.1';
+const VERSION = '0.6.1';
 const UPDATED = { vi: '29/11/2026', en: 'November 29, 2026', iso: '2026-11-29' };
 const MAIL = 'duconmang43@gmail.com';
 
@@ -198,6 +198,8 @@ function home(lang) {
   ];
 
   const releases = [
+    ['0.6.1', T('Danh bạ, tên gợi nhớ, tự cập nhật', 'Contacts, nicknames, self-update'), T('Tab Danh bạ riêng của app (tìm không dấu, chia theo chữ cái), tự đặt tên gợi nhớ cho bạn bè, và bản Android tự cập nhật từ GitHub sau khi kiểm tra SHA-256 và chữ ký.', 'A Contacts tab of the app’s own (accent-insensitive search, A–Z), nicknames for friends, and Android self-updates from GitHub after checking the SHA-256 and signature.')],
+    ['0.6.0', T('Nhóm chat, sticker', 'Group chats, stickers'), T('Nhóm tới 32 người mà không cần máy chủ nhóm, 54 sticker Fluent Emoji, và mailbox chỉ dùng thuật toán mã hóa chuẩn.', 'Groups of up to 32 people with no group server, 54 Fluent Emoji stickers, and a mailbox that uses only standard encryption.')],
     ['0.5.1', T('Sửa lỗi app tự tắt khi bấm gửi', 'Fixed the app closing on Send'), T('Sửa lỗi app tự tắt khi bấm gửi sau khi được khởi động lại bởi thông báo đẩy. Bản iOS đầu tiên (SwiftUI) có đủ màn hình như Android.', 'Fixed the app closing on Send after being restarted by a push. First iOS build (SwiftUI) with every screen from Android.')],
     ['0.5.0', T('Thông báo đẩy, biên nhận ✓✓', 'Push notifications, ✓✓ receipts'), T('App đã tắt vẫn báo “Bạn có thư mới”. Tin chờ trên mailbox đổi ✓ thành ✓✓ khi máy kia đã nhận.', 'Even with the app closed you get “You have new mail”. Mailbox messages turn ✓ into ✓✓ once delivered.')],
     ['0.4.0', T('Relay riêng và mailbox', 'Own relay and mailbox'), T('Tắt hết dịch vụ công cộng, dùng relay tự host. Máy kia tắt app thì tin chờ niêm phong trên mailbox.', 'Public services turned off in favour of a self-hosted relay. Messages wait sealed on the mailbox while the other phone is closed.')],
@@ -384,6 +386,7 @@ function privacy(lang) {
     ['tren-may', T('Dữ liệu nằm trên máy bạn', 'Data that stays on your phone')],
     ['may-chu', T('Dữ liệu đi qua máy chủ', 'Data that passes through our servers')],
     ['thong-bao', T('Thông báo đẩy', 'Push notifications')],
+    ['cap-nhat', T('Kiểm tra cập nhật (Android)', 'Update checks (Android)')],
     ['quyen', T('Quyền ứng dụng xin', 'App permissions')],
     ['khong-lam', T('Những việc chúng tôi không làm', 'What we don’t do')],
     ['xoa', T('Xóa dữ liệu', 'Deleting your data')],
@@ -426,7 +429,7 @@ ${h(1)}
 <p>${T('Những thứ sau chỉ nằm trong bộ nhớ riêng của ứng dụng trên máy bạn. Chúng tôi không có bản sao.', 'The following live only in the app’s private storage on your phone. We have no copy.')}</p>
 <table><thead><tr><th>${T('Dữ liệu', 'Data')}</th><th>${T('Cách bảo vệ', 'How it’s protected')}</th></tr></thead><tbody>
 <tr><td>${T('Khóa danh tính (Ed25519)', 'Identity key (Ed25519)')}</td><td>${T('Sinh trên máy, không bao giờ rời máy.', 'Generated on the phone and never leaves it.')}</td></tr>
-<tr><td>${T('Tên hiển thị của bạn và danh sách bạn bè (tên, khóa công khai, trạng thái xác minh)', 'Your display name and friends list (names, public keys, verification status)')}</td><td>${T('Lưu trong bộ nhớ riêng của app.', 'Stored in the app’s private storage.')}</td></tr>
+<tr><td>${T('Tên hiển thị của bạn, danh bạ của app (tên, tên gợi nhớ bạn tự đặt, khóa công khai, trạng thái xác minh) và nhóm chat', 'Your display name, the app’s contacts (names, nicknames you set, public keys, verification status) and group chats')}</td><td>${T('Lưu trong bộ nhớ riêng của app. Tên gợi nhớ không bao giờ được gửi cho ai.', 'Stored in the app’s private storage. Nicknames are never sent to anyone.')}</td></tr>
 <tr><td>${T('Lịch sử tin nhắn', 'Message history')}</td><td>${T('Mã hóa AES-GCM bằng khóa giữ trong Android Keystore hoặc iOS Keychain.', 'Encrypted with AES-GCM using a key held in Android Keystore or the iOS Keychain.')}</td></tr>
 <tr><td>${T('Mã PIN', 'PIN')}</td><td>${T('Chỉ lưu giá trị băm PBKDF2-SHA256 có muối ngẫu nhiên, không lưu PIN gốc.', 'Only a salted PBKDF2-SHA256 hash is stored, never the PIN itself.')}</td></tr>
 <tr><td>${T('Cài đặt (ngôn ngữ, giao diện, tự khóa, relay)', 'Settings (language, theme, auto-lock, relay)')}</td><td>${T('Lưu trên máy.', 'Stored on the phone.')}</td></tr>
@@ -456,15 +459,24 @@ ${h(3)}
 </ul>
 
 ${h(4)}
+<p>${T('Từ bản 0.6.1, ứng dụng Android không có trên Play Store nên tự kiểm tra bản mới. App tải tệp công khai <code>latest.json</code> từ <a href="https://github.com/duconmang-io/kin-releases">GitHub</a> tối đa hai lần mỗi ngày, và chỉ tải tệp cài đặt (APK) khi bạn đồng ý cập nhật.', 'Since 0.6.1 the Android app, which isn’t on the Play Store, checks for new versions itself. It fetches a public <code>latest.json</code> file from <a href="https://github.com/duconmang-io/kin-releases">GitHub</a> at most twice a day, and only downloads the installer (APK) when you agree to update.')}</p>
+<ul>
+<li>${T('GitHub (Microsoft) thấy địa chỉ IP của máy, thời điểm và chuỗi nhận dạng <code>KinInbox-Android/&lt;phiên bản&gt;</code>, theo <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">chính sách của GitHub</a>. App không gửi mã định danh, danh bạ hay tin nhắn.', 'GitHub (Microsoft) sees your IP address, the time and the identifier <code>KinInbox-Android/&lt;version&gt;</code>, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. The app sends no identity, contacts or messages.')}</li>
+<li>${T('Trước khi cài, app kiểm tra mã SHA-256 và chữ ký của tệp; Android chỉ cài nếu tệp được ký bằng đúng khóa của ứng dụng đang dùng. Danh bạ và tin nhắn được giữ nguyên.', 'Before installing, the app checks the file’s SHA-256 and signature; Android only installs it if it is signed with the same key as the app you have. Contacts and messages are kept.')}</li>
+<li>${T('Tắt được trong Cài đặt → Cập nhật. Bản iOS được cập nhật qua App Store.', 'You can turn this off in Settings → Updates. The iOS app is updated through the App Store.')}</li>
+</ul>
+
+${h(5)}
 <table><thead><tr><th>${T('Quyền', 'Permission')}</th><th>${T('Dùng để', 'Used for')}</th></tr></thead><tbody>
 <tr><td>${T('Camera', 'Camera')}</td><td>${T('Chỉ để quét mã QR kết bạn. Hình ảnh được xử lý ngay trên máy, không lưu và không gửi đi.', 'Only to scan friend QR codes. Frames are processed on the phone, never saved or sent.')}</td></tr>
 <tr><td>${T('Thông báo', 'Notifications')}</td><td>${T('Hiện “Bạn có thư mới” khi app đang tắt.', 'Show “You have new mail” while the app is closed.')}</td></tr>
 <tr><td>${T('Sinh trắc học (vân tay, Face ID, Touch ID)', 'Biometrics (fingerprint, Face ID, Touch ID)')}</td><td>${T('Mở khóa app. Việc nhận diện do hệ điều hành làm; app chỉ nhận kết quả đúng / sai, không bao giờ thấy dữ liệu sinh trắc.', 'Unlock the app. Matching is done by the operating system; the app only gets a yes / no and never sees biometric data.')}</td></tr>
-<tr><td>Internet</td><td>${T('Gửi và nhận tin, kết nối relay và mailbox.', 'Send and receive messages, connect to the relay and mailbox.')}</td></tr>
+<tr><td>Internet</td><td>${T('Gửi và nhận tin, kết nối relay và mailbox, kiểm tra bản cập nhật (Android).', 'Send and receive messages, connect to the relay and mailbox, check for updates (Android).')}</td></tr>
+<tr><td>${T('Cài bản cập nhật (Android)', 'Install updates (Android)')}</td><td>${T('Chỉ để cài bản mới của chính Kín Inbox. Android hỏi bạn bật “Cho phép từ nguồn này” một lần, và vẫn hỏi xác nhận trước mỗi lần cài.', 'Only to install new versions of Kín Inbox itself. Android asks you to turn on “Allow from this source” once and still asks before each install.')}</td></tr>
 </tbody></table>
 <p>${T('Kín Inbox không xin quyền danh bạ, vị trí, micro, ảnh hay bộ nhớ.', 'Kín Inbox doesn’t ask for contacts, location, microphone, photos or storage.')}</p>
 
-${h(5)}
+${h(6)}
 <ul>
 <li>${T('Không quảng cáo và không có SDK quảng cáo.', 'No ads and no advertising SDKs.')}</li>
 <li>${T('Không công cụ phân tích, không đo hành vi, không báo lỗi tự động trong app.', 'No analytics, no behaviour tracking and no automatic crash reports in the app.')}</li>
@@ -473,7 +485,7 @@ ${h(5)}
 <li>${T('Font chữ nhúng sẵn trong app; app không tải tài nguyên từ bên thứ ba khi chạy.', 'Fonts are bundled; the app doesn’t fetch resources from third parties while running.')}</li>
 </ul>
 
-${h(6)}
+${h(7)}
 <ul>
 <li>${T('<b>Xóa một cuộc trò chuyện:</b> Hồ sơ người bạn → Xóa lịch sử trò chuyện.', '<b>Delete a conversation:</b> friend’s file → Clear chat history.')}</li>
 <li>${T('<b>Gỡ bạn:</b> Hồ sơ người bạn → Gỡ bạn. Hai máy không nhắn cho nhau được nữa và hộp thư đó không còn được báo thông báo.', '<b>Remove a friend:</b> friend’s file → Remove friend. The two phones can no longer message each other and that inbox stops triggering notifications.')}</li>
@@ -482,7 +494,7 @@ ${h(6)}
 <li>${T(`Muốn xóa ngay đăng ký thông báo hoặc hỏi về dữ liệu của mình, e-mail <a href="mailto:${MAIL}">${MAIL}</a>.`, `To have a push registration removed right away, or to ask about your data, e-mail <a href="mailto:${MAIL}">${MAIL}</a>.`)}</li>
 </ul>
 
-${h(7)}
+${h(8)}
 <ul>
 <li>${T('Kết nối giữa hai máy dùng QUIC/TLS 1.3, xác thực bằng khóa của từng thiết bị; relay chỉ thấy gói đã mã hóa.', 'Connections between phones use QUIC/TLS 1.3, authenticated by each device’s key; the relay only sees encrypted packets.')}</li>
 <li>${T('Kết bạn qua link gửi từ xa chỉ an toàn bằng kênh bạn gửi link. Hãy so <b>mã an toàn</b> để chắc không ai chen vào giữa.', 'Adding someone through a link sent remotely is only as safe as the channel you sent it over. Compare the <b>safety number</b> to be sure nobody is in the middle.')}</li>
@@ -491,7 +503,7 @@ ${h(7)}
 </ul>
 <p>${T(`Phát hiện lỗ hổng? Vui lòng báo riêng qua <a href="mailto:${MAIL}?subject=Kin%20Inbox%20security">${MAIL}</a> trước khi công bố.`, `Found a vulnerability? Please report it privately to <a href="mailto:${MAIL}?subject=Kin%20Inbox%20security">${MAIL}</a> before disclosing it.`)}</p>
 
-${h(8)}
+${h(9)}
 <p>${T('Trang kinbox.duconmang.io.vn là trang tĩnh trên GitHub Pages. GitHub có thể ghi địa chỉ IP của người truy cập theo <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách của GitHub</a>.', 'kinbox.duconmang.io.vn is a static site on GitHub Pages. GitHub may log visitors’ IP addresses under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.')}</p>
 <ul>
 <li>${T('Font chữ được phục vụ từ chính trang này, không tải từ Google Fonts.', 'Fonts are served from this site, not from Google Fonts.')}</li>
@@ -499,10 +511,10 @@ ${h(8)}
 <li>${T('Nút Ủng hộ chỉ tải ảnh mã QR từ duconmang.io.vn khi bạn mở nó.', 'The Support button only loads QR images from duconmang.io.vn when you open it.')}</li>
 </ul>
 
-${h(9)}
+${h(10)}
 <p>${T('Kín Inbox không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.', 'Kín Inbox isn’t intended for children under 13 and doesn’t knowingly collect data from children.')}</p>
 
-${h(10)}
+${h(11)}
 <p>${T('Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo; thay đổi lớn sẽ được ghi trong mục Có gì mới của ứng dụng.', 'When this policy changes, the date at the top changes too; significant changes are also noted in the app’s What’s new section.')}</p>
 <p>${T('Đơn vị phụ trách: duconmang (cá nhân phát triển), Việt Nam.', 'Responsible party: duconmang (independent developer), Vietnam.')} E-mail: <a href="mailto:${MAIL}">${MAIL}</a></p>
 </main>

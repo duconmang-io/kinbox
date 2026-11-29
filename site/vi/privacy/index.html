@@ -93,9 +93,9 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <main>
 <p class="m" style="margin: 0 0 14px; font-size: 13px; color: #A3341F">Quyền riêng tư</p>
 <h1 class="d">Chính sách quyền riêng tư</h1>
-<p class="upd">Cập nhật 29/11/2026 · áp dụng cho Kín Inbox 0.5.1 trên Android và iOS</p>
+<p class="upd">Cập nhật 29/11/2026 · áp dụng cho Kín Inbox 0.6.1 trên Android và iOS</p>
 <p class="lead">Kín Inbox được làm để chúng tôi biết về bạn càng ít càng tốt. Trang này nói rõ cái gì nằm trên máy bạn, cái gì đi qua máy chủ, ai thấy được gì, và cách xóa tất cả.</p>
-<nav class="toc" aria-label="Mục lục"><b>Mục lục</b><ol><li><a href="#tom-tat">Tóm tắt</a></li><li><a href="#tren-may">Dữ liệu nằm trên máy bạn</a></li><li><a href="#may-chu">Dữ liệu đi qua máy chủ</a></li><li><a href="#thong-bao">Thông báo đẩy</a></li><li><a href="#quyen">Quyền ứng dụng xin</a></li><li><a href="#khong-lam">Những việc chúng tôi không làm</a></li><li><a href="#xoa">Xóa dữ liệu</a></li><li><a href="#bao-mat">Bảo mật và giới hạn</a></li><li><a href="#trang-web">Trang web này</a></li><li><a href="#tre-em">Trẻ em</a></li><li><a href="#thay-doi">Thay đổi và liên hệ</a></li></ol></nav>
+<nav class="toc" aria-label="Mục lục"><b>Mục lục</b><ol><li><a href="#tom-tat">Tóm tắt</a></li><li><a href="#tren-may">Dữ liệu nằm trên máy bạn</a></li><li><a href="#may-chu">Dữ liệu đi qua máy chủ</a></li><li><a href="#thong-bao">Thông báo đẩy</a></li><li><a href="#cap-nhat">Kiểm tra cập nhật (Android)</a></li><li><a href="#quyen">Quyền ứng dụng xin</a></li><li><a href="#khong-lam">Những việc chúng tôi không làm</a></li><li><a href="#xoa">Xóa dữ liệu</a></li><li><a href="#bao-mat">Bảo mật và giới hạn</a></li><li><a href="#trang-web">Trang web này</a></li><li><a href="#tre-em">Trẻ em</a></li><li><a href="#thay-doi">Thay đổi và liên hệ</a></li></ol></nav>
 
 <h2 class="d" id="tom-tat">1. Tóm tắt</h2>
 <ul>
@@ -109,7 +109,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <p>Những thứ sau chỉ nằm trong bộ nhớ riêng của ứng dụng trên máy bạn. Chúng tôi không có bản sao.</p>
 <table><thead><tr><th>Dữ liệu</th><th>Cách bảo vệ</th></tr></thead><tbody>
 <tr><td>Khóa danh tính (Ed25519)</td><td>Sinh trên máy, không bao giờ rời máy.</td></tr>
-<tr><td>Tên hiển thị của bạn và danh sách bạn bè (tên, khóa công khai, trạng thái xác minh)</td><td>Lưu trong bộ nhớ riêng của app.</td></tr>
+<tr><td>Tên hiển thị của bạn, danh bạ của app (tên, tên gợi nhớ bạn tự đặt, khóa công khai, trạng thái xác minh) và nhóm chat</td><td>Lưu trong bộ nhớ riêng của app. Tên gợi nhớ không bao giờ được gửi cho ai.</td></tr>
 <tr><td>Lịch sử tin nhắn</td><td>Mã hóa AES-GCM bằng khóa giữ trong Android Keystore hoặc iOS Keychain.</td></tr>
 <tr><td>Mã PIN</td><td>Chỉ lưu giá trị băm PBKDF2-SHA256 có muối ngẫu nhiên, không lưu PIN gốc.</td></tr>
 <tr><td>Cài đặt (ngôn ngữ, giao diện, tự khóa, relay)</td><td>Lưu trên máy.</td></tr>
@@ -138,16 +138,25 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>Thông báo là tùy chọn. Từ chối hoặc tắt trong Cài đặt của máy thì tin vẫn tới khi bạn mở app.</li>
 </ul>
 
-<h2 class="d" id="quyen">5. Quyền ứng dụng xin</h2>
+<h2 class="d" id="cap-nhat">5. Kiểm tra cập nhật (Android)</h2>
+<p>Từ bản 0.6.1, ứng dụng Android không có trên Play Store nên tự kiểm tra bản mới. App tải tệp công khai <code>latest.json</code> từ <a href="https://github.com/duconmang-io/kin-releases">GitHub</a> tối đa hai lần mỗi ngày, và chỉ tải tệp cài đặt (APK) khi bạn đồng ý cập nhật.</p>
+<ul>
+<li>GitHub (Microsoft) thấy địa chỉ IP của máy, thời điểm và chuỗi nhận dạng <code>KinInbox-Android/&lt;phiên bản&gt;</code>, theo <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">chính sách của GitHub</a>. App không gửi mã định danh, danh bạ hay tin nhắn.</li>
+<li>Trước khi cài, app kiểm tra mã SHA-256 và chữ ký của tệp; Android chỉ cài nếu tệp được ký bằng đúng khóa của ứng dụng đang dùng. Danh bạ và tin nhắn được giữ nguyên.</li>
+<li>Tắt được trong Cài đặt → Cập nhật. Bản iOS được cập nhật qua App Store.</li>
+</ul>
+
+<h2 class="d" id="quyen">6. Quyền ứng dụng xin</h2>
 <table><thead><tr><th>Quyền</th><th>Dùng để</th></tr></thead><tbody>
 <tr><td>Camera</td><td>Chỉ để quét mã QR kết bạn. Hình ảnh được xử lý ngay trên máy, không lưu và không gửi đi.</td></tr>
 <tr><td>Thông báo</td><td>Hiện “Bạn có thư mới” khi app đang tắt.</td></tr>
 <tr><td>Sinh trắc học (vân tay, Face ID, Touch ID)</td><td>Mở khóa app. Việc nhận diện do hệ điều hành làm; app chỉ nhận kết quả đúng / sai, không bao giờ thấy dữ liệu sinh trắc.</td></tr>
-<tr><td>Internet</td><td>Gửi và nhận tin, kết nối relay và mailbox.</td></tr>
+<tr><td>Internet</td><td>Gửi và nhận tin, kết nối relay và mailbox, kiểm tra bản cập nhật (Android).</td></tr>
+<tr><td>Cài bản cập nhật (Android)</td><td>Chỉ để cài bản mới của chính Kín Inbox. Android hỏi bạn bật “Cho phép từ nguồn này” một lần, và vẫn hỏi xác nhận trước mỗi lần cài.</td></tr>
 </tbody></table>
 <p>Kín Inbox không xin quyền danh bạ, vị trí, micro, ảnh hay bộ nhớ.</p>
 
-<h2 class="d" id="khong-lam">6. Những việc chúng tôi không làm</h2>
+<h2 class="d" id="khong-lam">7. Những việc chúng tôi không làm</h2>
 <ul>
 <li>Không quảng cáo và không có SDK quảng cáo.</li>
 <li>Không công cụ phân tích, không đo hành vi, không báo lỗi tự động trong app.</li>
@@ -156,7 +165,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>Font chữ nhúng sẵn trong app; app không tải tài nguyên từ bên thứ ba khi chạy.</li>
 </ul>
 
-<h2 class="d" id="xoa">7. Xóa dữ liệu</h2>
+<h2 class="d" id="xoa">8. Xóa dữ liệu</h2>
 <ul>
 <li><b>Xóa một cuộc trò chuyện:</b> Hồ sơ người bạn → Xóa lịch sử trò chuyện.</li>
 <li><b>Gỡ bạn:</b> Hồ sơ người bạn → Gỡ bạn. Hai máy không nhắn cho nhau được nữa và hộp thư đó không còn được báo thông báo.</li>
@@ -165,7 +174,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>Muốn xóa ngay đăng ký thông báo hoặc hỏi về dữ liệu của mình, e-mail <a href="mailto:duconmang43@gmail.com">duconmang43@gmail.com</a>.</li>
 </ul>
 
-<h2 class="d" id="bao-mat">8. Bảo mật và giới hạn</h2>
+<h2 class="d" id="bao-mat">9. Bảo mật và giới hạn</h2>
 <ul>
 <li>Kết nối giữa hai máy dùng QUIC/TLS 1.3, xác thực bằng khóa của từng thiết bị; relay chỉ thấy gói đã mã hóa.</li>
 <li>Kết bạn qua link gửi từ xa chỉ an toàn bằng kênh bạn gửi link. Hãy so <b>mã an toàn</b> để chắc không ai chen vào giữa.</li>
@@ -174,7 +183,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 </ul>
 <p>Phát hiện lỗ hổng? Vui lòng báo riêng qua <a href="mailto:duconmang43@gmail.com?subject=Kin%20Inbox%20security">duconmang43@gmail.com</a> trước khi công bố.</p>
 
-<h2 class="d" id="trang-web">9. Trang web này</h2>
+<h2 class="d" id="trang-web">10. Trang web này</h2>
 <p>Trang kinbox.duconmang.io.vn là trang tĩnh trên GitHub Pages. GitHub có thể ghi địa chỉ IP của người truy cập theo <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách của GitHub</a>.</p>
 <ul>
 <li>Font chữ được phục vụ từ chính trang này, không tải từ Google Fonts.</li>
@@ -182,10 +191,10 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>Nút Ủng hộ chỉ tải ảnh mã QR từ duconmang.io.vn khi bạn mở nó.</li>
 </ul>
 
-<h2 class="d" id="tre-em">10. Trẻ em</h2>
+<h2 class="d" id="tre-em">11. Trẻ em</h2>
 <p>Kín Inbox không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
 
-<h2 class="d" id="thay-doi">11. Thay đổi và liên hệ</h2>
+<h2 class="d" id="thay-doi">12. Thay đổi và liên hệ</h2>
 <p>Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo; thay đổi lớn sẽ được ghi trong mục Có gì mới của ứng dụng.</p>
 <p>Đơn vị phụ trách: duconmang (cá nhân phát triển), Việt Nam. E-mail: <a href="mailto:duconmang43@gmail.com">duconmang43@gmail.com</a></p>
 </main>

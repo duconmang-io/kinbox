@@ -93,9 +93,9 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <main>
 <p class="m" style="margin: 0 0 14px; font-size: 13px; color: #A3341F">Privacy</p>
 <h1 class="d">Privacy policy</h1>
-<p class="upd">Updated November 29, 2026 · applies to Kín Inbox 0.5.1 on Android and iOS</p>
+<p class="upd">Updated November 29, 2026 · applies to Kín Inbox 0.6.1 on Android and iOS</p>
 <p class="lead">Kín Inbox is built so that we know as little about you as possible. This page explains what stays on your phone, what passes through our servers, who can see what, and how to delete all of it.</p>
-<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#tom-tat">Summary</a></li><li><a href="#tren-may">Data that stays on your phone</a></li><li><a href="#may-chu">Data that passes through our servers</a></li><li><a href="#thong-bao">Push notifications</a></li><li><a href="#quyen">App permissions</a></li><li><a href="#khong-lam">What we don’t do</a></li><li><a href="#xoa">Deleting your data</a></li><li><a href="#bao-mat">Security and limits</a></li><li><a href="#trang-web">This website</a></li><li><a href="#tre-em">Children</a></li><li><a href="#thay-doi">Changes and contact</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#tom-tat">Summary</a></li><li><a href="#tren-may">Data that stays on your phone</a></li><li><a href="#may-chu">Data that passes through our servers</a></li><li><a href="#thong-bao">Push notifications</a></li><li><a href="#cap-nhat">Update checks (Android)</a></li><li><a href="#quyen">App permissions</a></li><li><a href="#khong-lam">What we don’t do</a></li><li><a href="#xoa">Deleting your data</a></li><li><a href="#bao-mat">Security and limits</a></li><li><a href="#trang-web">This website</a></li><li><a href="#tre-em">Children</a></li><li><a href="#thay-doi">Changes and contact</a></li></ol></nav>
 
 <h2 class="d" id="tom-tat">1. Summary</h2>
 <ul>
@@ -109,7 +109,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <p>The following live only in the app’s private storage on your phone. We have no copy.</p>
 <table><thead><tr><th>Data</th><th>How it’s protected</th></tr></thead><tbody>
 <tr><td>Identity key (Ed25519)</td><td>Generated on the phone and never leaves it.</td></tr>
-<tr><td>Your display name and friends list (names, public keys, verification status)</td><td>Stored in the app’s private storage.</td></tr>
+<tr><td>Your display name, the app’s contacts (names, nicknames you set, public keys, verification status) and group chats</td><td>Stored in the app’s private storage. Nicknames are never sent to anyone.</td></tr>
 <tr><td>Message history</td><td>Encrypted with AES-GCM using a key held in Android Keystore or the iOS Keychain.</td></tr>
 <tr><td>PIN</td><td>Only a salted PBKDF2-SHA256 hash is stored, never the PIN itself.</td></tr>
 <tr><td>Settings (language, theme, auto-lock, relay)</td><td>Stored on the phone.</td></tr>
@@ -138,16 +138,25 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>Notifications are optional. If you refuse or turn them off in system settings, messages still arrive when you open the app.</li>
 </ul>
 
-<h2 class="d" id="quyen">5. App permissions</h2>
+<h2 class="d" id="cap-nhat">5. Update checks (Android)</h2>
+<p>Since 0.6.1 the Android app, which isn’t on the Play Store, checks for new versions itself. It fetches a public <code>latest.json</code> file from <a href="https://github.com/duconmang-io/kin-releases">GitHub</a> at most twice a day, and only downloads the installer (APK) when you agree to update.</p>
+<ul>
+<li>GitHub (Microsoft) sees your IP address, the time and the identifier <code>KinInbox-Android/&lt;version&gt;</code>, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. The app sends no identity, contacts or messages.</li>
+<li>Before installing, the app checks the file’s SHA-256 and signature; Android only installs it if it is signed with the same key as the app you have. Contacts and messages are kept.</li>
+<li>You can turn this off in Settings → Updates. The iOS app is updated through the App Store.</li>
+</ul>
+
+<h2 class="d" id="quyen">6. App permissions</h2>
 <table><thead><tr><th>Permission</th><th>Used for</th></tr></thead><tbody>
 <tr><td>Camera</td><td>Only to scan friend QR codes. Frames are processed on the phone, never saved or sent.</td></tr>
 <tr><td>Notifications</td><td>Show “You have new mail” while the app is closed.</td></tr>
 <tr><td>Biometrics (fingerprint, Face ID, Touch ID)</td><td>Unlock the app. Matching is done by the operating system; the app only gets a yes / no and never sees biometric data.</td></tr>
-<tr><td>Internet</td><td>Send and receive messages, connect to the relay and mailbox.</td></tr>
+<tr><td>Internet</td><td>Send and receive messages, connect to the relay and mailbox, check for updates (Android).</td></tr>
+<tr><td>Install updates (Android)</td><td>Only to install new versions of Kín Inbox itself. Android asks you to turn on “Allow from this source” once and still asks before each install.</td></tr>
 </tbody></table>
 <p>Kín Inbox doesn’t ask for contacts, location, microphone, photos or storage.</p>
 
-<h2 class="d" id="khong-lam">6. What we don’t do</h2>
+<h2 class="d" id="khong-lam">7. What we don’t do</h2>
 <ul>
 <li>No ads and no advertising SDKs.</li>
 <li>No analytics, no behaviour tracking and no automatic crash reports in the app.</li>
@@ -156,7 +165,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>Fonts are bundled; the app doesn’t fetch resources from third parties while running.</li>
 </ul>
 
-<h2 class="d" id="xoa">7. Deleting your data</h2>
+<h2 class="d" id="xoa">8. Deleting your data</h2>
 <ul>
 <li><b>Delete a conversation:</b> friend’s file → Clear chat history.</li>
 <li><b>Remove a friend:</b> friend’s file → Remove friend. The two phones can no longer message each other and that inbox stops triggering notifications.</li>
@@ -165,7 +174,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>To have a push registration removed right away, or to ask about your data, e-mail <a href="mailto:duconmang43@gmail.com">duconmang43@gmail.com</a>.</li>
 </ul>
 
-<h2 class="d" id="bao-mat">8. Security and limits</h2>
+<h2 class="d" id="bao-mat">9. Security and limits</h2>
 <ul>
 <li>Connections between phones use QUIC/TLS 1.3, authenticated by each device’s key; the relay only sees encrypted packets.</li>
 <li>Adding someone through a link sent remotely is only as safe as the channel you sent it over. Compare the <b>safety number</b> to be sure nobody is in the middle.</li>
@@ -174,7 +183,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 </ul>
 <p>Found a vulnerability? Please report it privately to <a href="mailto:duconmang43@gmail.com?subject=Kin%20Inbox%20security">duconmang43@gmail.com</a> before disclosing it.</p>
 
-<h2 class="d" id="trang-web">9. This website</h2>
+<h2 class="d" id="trang-web">10. This website</h2>
 <p>kinbox.duconmang.io.vn is a static site on GitHub Pages. GitHub may log visitors’ IP addresses under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.</p>
 <ul>
 <li>Fonts are served from this site, not from Google Fonts.</li>
@@ -182,10 +191,10 @@ code{font-family:'JetBrains Mono',monospace;font-size:.9em}</style>
 <li>The Support button only loads QR images from duconmang.io.vn when you open it.</li>
 </ul>
 
-<h2 class="d" id="tre-em">10. Children</h2>
+<h2 class="d" id="tre-em">11. Children</h2>
 <p>Kín Inbox isn’t intended for children under 13 and doesn’t knowingly collect data from children.</p>
 
-<h2 class="d" id="thay-doi">11. Changes and contact</h2>
+<h2 class="d" id="thay-doi">12. Changes and contact</h2>
 <p>When this policy changes, the date at the top changes too; significant changes are also noted in the app’s What’s new section.</p>
 <p>Responsible party: duconmang (independent developer), Vietnam. E-mail: <a href="mailto:duconmang43@gmail.com">duconmang43@gmail.com</a></p>
 </main>
